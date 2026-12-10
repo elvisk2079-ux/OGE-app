@@ -11,69 +11,31 @@
 :root{
   --paper:#F6F7FB;--card:#FFFFFF;--ink:#20242C;--muted:#6B7280;--line:#E4E7EE;
   --accent:#3454D1;--accent-soft:#E7ECFB;
-  --ok:#2E8B57;--ok-soft:#E3F3E9;--bad:#C0392B;--bad-soft:#FBE7E3;
   --r:18px;
   --font:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
 a{color:var(--accent)}
 
-header{padding:28px 0 10px}
+header{padding:28px 0 10px;text-align:center}
 .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 8px}
 .eyebrow a{color:inherit;text-decoration:none}
 h1{font-weight:900;font-size:clamp(26px,7vw,36px);line-height:1.12;margin:0 0 8px}
 .sub{margin:0;color:var(--muted)}
 
-main{padding:10px 0 60px}
-section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 20px;margin-top:16px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
-h2{font-family:var(--font);font-weight:900;font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
-h2 .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px}
-.note{color:var(--muted);margin:0 0 14px;font-size:15px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.pdfbtn{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:15px;text-decoration:none;border-radius:999px;padding:11px 20px}
+.pdfbtn.alt{background:var(--accent-soft);color:var(--accent)}
+.pdfbtn:active{opacity:.85}
 
-/* points table */
-.pts{display:grid;grid-template-columns:1fr auto;gap:0}
-.pts div{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.pts div:nth-child(2n){text-align:right;font-weight:900;color:var(--accent)}
-.pts > div:last-child, .pts > div:nth-last-child(2){border-bottom:none}
-.max{margin-top:12px;background:var(--accent-soft);color:var(--accent);font-weight:800;border-radius:12px;padding:10px 14px;text-align:center}
-.rules{margin:14px 0 0;padding-left:20px;color:var(--ink)}
-.rules li{margin:5px 0}
-
-/* template */
-.tpl{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:15.5px}
-.tpl p{margin:0 0 12px}
-.tpl .ph{color:var(--accent);font-weight:700}
-.steps{margin:14px 0 0;padding-left:20px}
-.steps li{margin:6px 0}
-.steps b{color:var(--ink)}
-
-/* phrase groups */
-.pgroup{margin-top:14px}
-.pgroup h3{font-size:15px;margin:0 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:6px 12px;font-size:14.5px;font-weight:700}
-.warn{margin-top:8px;font-size:14px;color:var(--bad);background:var(--bad-soft);border-radius:10px;padding:8px 12px}
-
-/* mistakes */
-.mist{display:grid;gap:10px;margin-top:4px}
-.mrow{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border-radius:12px;padding:10px 12px}
-.mrow .x{color:var(--bad);font-weight:900;flex:none}
-.mrow .ok{color:var(--ok);font-weight:900;flex:none}
-.mrow div{font-size:15px}
-
-/* sample */
-.sample{background:var(--paper);border-radius:14px;padding:16px;margin-top:10px}
-.sample .task{font-size:14.5px;color:var(--muted);margin:0 0 10px;font-style:italic}
-.sample .letter p{margin:0 0 10px;font-size:15.5px}
-.sample .letter p:last-child{margin-bottom:0}
-
-/* checklist */
-.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.check li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
-.check li::before{content:"☐";color:var(--accent);font-size:18px;line-height:1.3;flex:none}
+main{padding:20px 0 60px}
+.viewer{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.viewer embed,.viewer object{width:100%;height:80vh;border-radius:12px;border:none;display:block}
+.viewer .fallback{padding:24px;text-align:center;color:var(--muted);font-size:15px}
+.viewer .fallback a{font-weight:800}
 
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 34px}
 footer a{color:inherit}
@@ -86,156 +48,19 @@ footer a{color:inherit}
     <p class="eyebrow"><a href="../">← ОГЭ · Английский язык</a></p>
     <h1>Личное письмо на ОГЭ</h1>
     <p class="sub">Памятка для ученика: баллы, шаблон, фразы, частые ошибки и образец письма.</p>
+    <div class="btnrow">
+      <a class="pdfbtn" href="lichnoe-pismo-pamyatka.pdf" target="_blank" rel="noopener">📄 Открыть / скачать памятку (PDF)</a>
+      <a class="pdfbtn alt" href="task/">✍️ Тренажёр: 78 писем ФИПИ и сборника</a>
+    </div>
   </header>
 
   <main>
-    <section>
-      <h2><span class="n">1</span>Сколько баллов можно получить</h2>
-      <div class="pts">
-        <div>Содержание — ответы на все 3 вопроса</div><div>3</div>
-        <div>Организация текста — абзацы, оформление</div><div>2</div>
-        <div>Лексика и грамматика</div><div>3</div>
-        <div>Орфография и пунктуация</div><div>2</div>
-      </div>
-      <div class="max">Максимум — 10 баллов</div>
-      <ul class="rules">
-        <li>Если толком не ответить ни на один вопрос — всё письмо оценивается в <b>0 баллов</b>.</li>
-        <li>Меньше 90 слов — письмо не проверяется (0 баллов).</li>
-        <li>Нужно <b>100–120 слов</b>. Если слов больше 132 — проверяются только первые 120.</li>
-        <li>Дату, адрес и строки From/To/Subject переписывать <b>не нужно</b> — это считается ошибкой.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="n">2</span>Шаблон письма</h2>
-      <p class="note">Учить наизусть по строкам — каждая строка ниже это отдельный абзац.</p>
-      <div class="tpl">
-        <p>Dear <span class="ph">[имя друга]</span>,</p>
-        <p>Thanks a lot for your letter. I was really glad to hear from you.</p>
-        <p>You asked me about <span class="ph">[тема вопросов]</span>, so I'm happy to tell you about it.</p>
-        <p><span class="ph">[Ответ на вопрос 1 — 2–3 предложения]</span></p>
-        <p><span class="ph">[Ответ на вопрос 2 — 2–3 предложения]</span></p>
-        <p><span class="ph">[Ответ на вопрос 3 — 2–3 предложения]</span></p>
-        <p>Write back soon.</p>
-        <p>Best wishes,<br><span class="ph">[твоё имя]</span></p>
-      </div>
-      <ol class="steps">
-        <li><b>Обращение</b> — Dear + имя друга из письма, запятая, больше ничего на строке.</li>
-        <li><b>Благодарность / радость</b> — одна фраза: спасибо за письмо или рад его получить.</li>
-        <li><b>Переход к ответам</b> — одна фраза, связывающая с вопросами друга.</li>
-        <li><b>Ответы на 3 вопроса по порядку</b> — каждый 2–3 предложения, на ВСЕ части вопроса (что? почему? где? когда?), пишем о <b>себе</b>.</li>
-        <li><b>Надежда на переписку</b> — отдельным абзацем, не смешивать с ответами.</li>
-        <li><b>Завершающая фраза</b> — с запятой, отдельная строка.</li>
-        <li><b>Подпись</b> — только имя, без фамилии и без точки.</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2><span class="n">3</span>Полезные фразы</h2>
-      <div class="pgroup">
-        <h3>Обращение</h3>
-        <div class="chips"><span class="chip">Dear [имя],</span><span class="chip">Hi / Hello [имя],</span></div>
-      </div>
-      <div class="pgroup">
-        <h3>Благодарность за письмо (выбрать одну)</h3>
-        <div class="chips">
-          <span class="chip">Thanks (a lot) for your (recent) letter.</span>
-          <span class="chip">Great to hear from you again.</span>
-          <span class="chip">I was very glad to hear from you.</span>
-          <span class="chip">Thanks for telling me about...</span>
-        </div>
-        <p class="warn">⚠️ Не «hear you» — только «hear from you».</p>
-      </div>
-      <div class="pgroup">
-        <h3>Переход к ответам</h3>
-        <div class="chips">
-          <span class="chip">You asked me about..., so I'm going to tell you about it.</span>
-          <span class="chip">Let me answer your questions.</span>
-        </div>
-        <p class="warn">⚠️ Одиночное «Well,» или «By the way,» в начале не считается связкой.</p>
-      </div>
-      <div class="pgroup">
-        <h3>Внутри ответа</h3>
-        <div class="chips">
-          <span class="chip">As for... / As to...</span>
-          <span class="chip">Actually, / In fact,</span>
-          <span class="chip">That's why...</span>
-          <span class="chip">Besides, / What's more,</span>
-          <span class="chip">Usually, / Generally,</span>
-        </div>
-      </div>
-      <div class="pgroup">
-        <h3>Надежда на переписку (отдельный абзац)</h3>
-        <div class="chips">
-          <span class="chip">Write back soon.</span>
-          <span class="chip">Keep in touch.</span>
-          <span class="chip">Looking forward to your next email.</span>
-          <span class="chip">Drop me a line soon.</span>
-        </div>
-        <p class="warn">⚠️ «I look forward to...» слишком официально. «I will write you soon» — это обещание, не принимается.</p>
-      </div>
-      <div class="pgroup">
-        <h3>Завершение (с запятой, отдельная строка)</h3>
-        <div class="chips">
-          <span class="chip">Best wishes,</span>
-          <span class="chip">All the best,</span>
-          <span class="chip">With love, (только близким)</span>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2><span class="n">4</span>Частые ошибки — проверь себя</h2>
-      <div class="mist">
-        <div class="mrow"><span class="x">✗</span><div>Ответил только на часть вопроса <span class="ok">→</span> отвечай на ВСЕ части.</div></div>
-        <div class="mrow"><span class="x">✗</span><div>«I don't know» как весь ответ <span class="ok">→</span> дай развёрнутый ответ.</div></div>
-        <div class="mrow"><span class="x">✗</span><div>Пишешь про «подростков вообще» <span class="ok">→</span> пиши о СЕБЕ: «I usually...».</div></div>
-        <div class="mrow"><span class="x">✗</span><div>Отвечаешь не на тот вопрос <span class="ok">→</span> внимательно читай вопрос.</div></div>
-        <div class="mrow"><span class="x">✗</span><div>Фактические ошибки (даты, праздники, факты) <span class="ok">→</span> проверяй факты.</div></div>
-        <div class="mrow"><span class="x">✗</span><div>Русские названия книг латиницей <span class="ok">→</span> используй английские названия («Война и мир» → «War and Peace»).</div></div>
-        <div class="mrow"><span class="x">✗</span><div>Заученный «топик» не по теме <span class="ok">→</span> пиши только по вопросам письма.</div></div>
-        <div class="mrow"><span class="x">✗</span><div>«hear you» <span class="ok">→</span> «hear from you».</div></div>
-        <div class="mrow"><span class="x">✗</span><div>«I look forward to...» в личном письме <span class="ok">→</span> лучше «Write back soon.»</div></div>
-        <div class="mrow"><span class="x">✗</span><div>Точка или «!» после обращения / завершающей фразы <span class="ok">→</span> только запятая.</div></div>
-        <div class="mrow"><span class="x">✗</span><div>Подпись с фамилией или «Your friend» без имени <span class="ok">→</span> только имя.</div></div>
-        <div class="mrow"><span class="x">✗</span><div>Переписанные дата, адрес, From/To/Subject <span class="ok">→</span> не переписывать.</div></div>
-      </div>
-    </section>
-
-    <section>
-      <h2><span class="n">5</span>Пример выполнения</h2>
-      <div class="sample">
-        <p class="task">You have received an email message from your English-speaking pen-friend Ann: «... We have a special tradition in our family. The last weekend of every month we cook and have a meal together: my parents, my sister Jenny and me. ... How do you spend time with your family? When do you give each other presents? What do you do to help your parents about the house? ...» Write a message to Ann and answer her 3 questions. Write 100–120 words.</p>
-        <div class="letter">
-          <p>Dear Ann,</p>
-          <p>Thanks a lot for your email. I was really glad to hear from you.</p>
-          <p>You asked me about family gatherings, so I'm happy to tell you about mine.</p>
-          <p>I usually spend time with my family at weekends. We often cook dinner together, watch films or go for walks in the park. As for presents, we give them to each other on birthdays and at New Year. I like choosing small, personal gifts because they make people happy. Besides, I help my parents around the house. I tidy my room, wash the dishes and sometimes prepare breakfast for everyone.</p>
-          <p>Write back soon.</p>
-          <p>Best wishes,<br>Masha</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2><span class="n">6</span>Чек-лист перед сдачей</h2>
-      <p class="note">Проверь письмо за 1 минуту:</p>
-      <ul class="check">
-        <li>Обращение на отдельной строке (Dear + имя, запятая)</li>
-        <li>Есть благодарность за письмо / радость от новости</li>
-        <li>Есть фраза-переход к ответам</li>
-        <li>Отвечено на ВСЕ 3 вопроса, каждый полностью</li>
-        <li>Ответы про себя, а не «про подростков вообще»</li>
-        <li>Нет фактических ошибок</li>
-        <li>Есть фраза про надежду на переписку, отдельным абзацем</li>
-        <li>Есть завершающая фраза с запятой на отдельной строке</li>
-        <li>Подпись — только имя, без точки</li>
-        <li>Нет даты, адреса, шапки письма</li>
-        <li>Объём 100–120 слов (посчитано вручную)</li>
-        <li>Каждый смысловой блок — отдельный абзац</li>
-        <li>Проверены времена, орфография и пунктуация</li>
-      </ul>
-    </section>
+    <div class="viewer">
+      <embed src="lichnoe-pismo-pamyatka.pdf" type="application/pdf">
+      <object data="lichnoe-pismo-pamyatka.pdf" type="application/pdf">
+        <div class="fallback">Телефон не показывает PDF прямо на странице.<br><a href="lichnoe-pismo-pamyatka.pdf" target="_blank" rel="noopener">Открыть памятку в отдельной вкладке →</a></div>
+      </object>
+    </div>
   </main>
 </div>
 
