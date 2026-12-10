@@ -39,6 +39,7 @@ h1{font-weight:900;font-size:clamp(24px,7vw,34px);line-height:1.12;margin:0 0 8p
 .trow .t{font-family:var(--font);font-weight:900;color:var(--accent);font-size:15px}
 .tcount{margin-left:auto;font-family:var(--font);font-weight:800;font-size:13.5px;color:var(--muted)}
 .tcount b{color:var(--ok)}
+.backbtn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;text-decoration:none;font-weight:900;font-size:16px}
 .cheatbtn{font-family:var(--font);font-weight:800;font-size:13px;border-radius:999px;border:2px solid var(--accent);background:var(--card);color:var(--accent);padding:5px 12px;cursor:pointer}
 .dots{display:flex;gap:4px;margin-top:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
 .dots a{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:900;font-size:11px;color:var(--muted);background:var(--card);border:2px solid var(--line)}
@@ -105,7 +106,7 @@ footer a{color:inherit}
   </header>
 
   <div class="tbar" id="tbar">
-    <div class="trow"><span class="t">Письма</span><button class="cheatbtn" id="cheatOpen">📋 Шпаргалка</button><span class="tcount" id="tcount"></span></div>
+    <div class="trow"><a class="backbtn" href="../" aria-label="Назад к памятке">←</a><span class="t">Письма</span><button class="cheatbtn" id="cheatOpen">📋 Шпаргалка</button><span class="tcount" id="tcount"></span></div>
     <div class="dots" id="dots"></div>
     <div class="legend"><span><i style="background:var(--ok)"></i>100–120 слов</span><span><i style="background:var(--soft-bg);border:1px solid var(--soft)"></i>начато, не та длина</span></div>
   </div>
