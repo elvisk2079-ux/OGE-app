@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Монологи · Говорение · ОГЭ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  --paper:#F6F7FB;--card:#FFFFFF;--ink:#20242C;--muted:#6B7280;--line:#E4E7EE;
+  --accent:#3454D1;--accent-soft:#E7ECFB;
+  --ok:#2E8B57;--ok-soft:#E3F3E9;
+  --task:#8A5A00;--task-soft:#FFF6E3;--task-line:#F0DDA8;
+  --r:18px;
+  --font:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+a{color:var(--accent)}
+
+header{padding:24px 0 6px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 8px}
+.eyebrow a{color:inherit;text-decoration:none}
+h1{font-weight:900;font-size:clamp(24px,7vw,34px);line-height:1.12;margin:0 0 8px}
+.sub{margin:0;color:var(--muted);font-size:15.5px}
+
+.how{background:var(--accent-soft);border-radius:14px;padding:12px 16px;margin:16px 0 0;font-size:15px}
+.how .lab{font-family:var(--hand);font-size:24px;color:var(--accent);line-height:1}
+.how ul{margin:6px 0 0;padding-left:20px}
+.how li{margin:3px 0}
+.how b{color:var(--ink)}
+
+.tbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:2px solid var(--line);margin:16px -16px 0;padding:8px 16px 10px}
+.trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trow .t{font-family:var(--font);font-weight:900;color:var(--accent);font-size:15px}
+.tcount{margin-left:auto;font-family:var(--font);font-weight:800;font-size:13.5px;color:var(--muted)}
+.tcount b{color:var(--ok)}
+.backbtn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;text-decoration:none;font-weight:900;font-size:16px}
+.dots{display:flex;gap:4px;margin-top:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.dots a{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:900;font-size:11px;color:var(--muted);background:var(--card);border:2px solid var(--line)}
+.dots a.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+
+main{padding:16px 0 10px}
+section.task{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px clamp(12px,3vw,22px) 18px;margin-top:18px;scroll-margin-top:150px}
+.phead{display:flex;align-items:center;gap:12px}
+.circle{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
+.phead h2{font-size:clamp(18px,4.5vw,21px);margin:0;color:var(--ink);font-weight:900}
+
+.prompt{background:var(--task-soft);border:1px solid var(--task-line);border-radius:14px;padding:12px 16px;margin:14px 0 0;font-size:15px}
+.prompt .ptitle{font-weight:800;color:var(--task);margin:0 0 6px}
+.prompt ul{margin:6px 0 0;padding-left:20px}
+.prompt li{margin:3px 0}
+
+.answer{margin:14px 0 0}
+.answer p{margin:0 0 10px;font-size:15.5px}
+.answer p:last-child{margin-bottom:0;color:var(--muted);font-style:italic}
+
+.actions{display:flex;align-items:center;gap:10px;margin-top:14px}
+.donebtn{font:inherit;font-family:var(--font);font-weight:800;font-size:14.5px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--muted);padding:8px 16px;cursor:pointer}
+.donebtn.on{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 34px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow"><a href="../">← ОГЭ · Английский язык</a></p>
+    <h1>Монологи: 27 тем</h1>
+    <p class="sub">Темы и образцы монологических высказываний из открытого банка ФИПИ и сборника ОГЭ · говорение, задание 3.</p>
+    <div class="how"><div class="lab">Как работать</div><ul>
+      <li>Прочитай задание (карточка сверху) — это план, по которому строится ответ: 4 пункта, все нужно раскрыть.</li>
+      <li>На подготовку даётся <b>1,5 минуты</b>, говорить нужно <b>не более 2 минут</b> (10–12 предложений), без остановок.</li>
+      <li>Прочитай образец ответа несколько раз, обрати внимание на выделенные жирным связки — их стоит использовать и в своих монологах.</li>
+      <li>Попробуй рассказать тему своими словами, опираясь на план, без подглядывания в образец.</li>
+      <li>Отметь тему как отработанную — кружок сверху станет зелёным.</li>
+    </ul></div>
+  </header>
+
+  <div class="tbar" id="tbar">
+    <div class="trow"><a class="backbtn" href="../" aria-label="На главную">←</a><span class="t">Темы</span><span class="tcount" id="tcount"></span></div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <main id="app"></main>
+</div>
+
+<footer>«Чемоданчик учителя английского» · ОГЭ · Английский язык</footer>
+
+<script>
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function doneKey(n){ return "monolog-done-" + n; }
+
+const app = document.getElementById("app");
+const dotsEl = document.getElementById("dots");
+
+fetch("data.json").then(r=>r.json()).then(TOPICS=>{
+
+  TOPICS.forEach(T=>{
+    const sec = document.createElement("section");
+    sec.className = "task";
+    sec.id = "t"+T.n;
+
+    const bullets = T.bullets.map(b=>'<li>'+b+'</li>').join('');
+    const answer = T.answer.map(p=>'<p>'+p+'</p>').join('');
+
+    sec.innerHTML =
+      '<div class="phead"><div class="circle">'+T.n+'</div><h2>'+esc(T.title)+'</h2></div>'+
+      '<div class="prompt"><p class="ptitle">'+esc(T.task)+'</p><ul>'+bullets+'</ul></div>'+
+      '<div class="answer">'+answer+'</div>'+
+      '<div class="actions"><button class="donebtn" id="d'+T.n+'">Отработал(а) ✓</button></div>';
+    app.appendChild(sec);
+
+    const dot = document.createElement("a");
+    dot.href = "#t"+T.n; dot.textContent = T.n; dot.id = "dot"+T.n;
+    dotsEl.appendChild(dot);
+  });
+
+  function updateTotals(){
+    let done=0;
+    TOPICS.forEach(T=>{ if(localStorage.getItem(doneKey(T.n))==="1") done++; });
+    document.getElementById("tcount").innerHTML = "готово: <b>"+done+"</b> из "+TOPICS.length;
+  }
+
+  TOPICS.forEach(T=>{
+    const btn = document.getElementById("d"+T.n);
+    const dot = document.getElementById("dot"+T.n);
+    const on = localStorage.getItem(doneKey(T.n))==="1";
+    if(on){ btn.classList.add("on"); dot.classList.add("ok"); }
+    btn.addEventListener("click", ()=>{
+      const isOn = btn.classList.toggle("on");
+      dot.classList.toggle("ok", isOn);
+      localStorage.setItem(doneKey(T.n), isOn ? "1" : "0");
+      updateTotals();
+    });
+  });
+  updateTotals();
+});
+</script>
+</body>
+</html>
