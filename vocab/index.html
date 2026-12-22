@@ -46,6 +46,14 @@ a.row:active{transform:scale(.99)}
 .rtag.live{background:var(--ok-soft);color:var(--ok)}
 .rtag.soon{background:var(--line);color:var(--muted)}
 
+.tracker{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:16px;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+.tracker-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tracker-title{font-weight:900;font-size:15px}
+.tracker-count{font-weight:900;font-size:15px;color:var(--accent);white-space:nowrap}
+.tracker-track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.tracker-fill{height:100%;background:var(--ok);border-radius:99px;transition:width .3s ease;width:0%}
+.tracker-hint{margin:0;color:var(--muted);font-size:13px}
+
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 18px 34px}
 footer a{color:inherit}
 </style>
@@ -60,6 +68,15 @@ footer a{color:inherit}
   </header>
 
   <main>
+    <div class="tracker" id="tracker">
+      <div class="tracker-top">
+        <span class="tracker-title">🏆 Твой прогресс</span>
+        <span class="tracker-count" id="trackerCount">0 / 0</span>
+      </div>
+      <div class="tracker-track"><div class="tracker-fill" id="trackerFill"></div></div>
+      <p class="tracker-hint">Слова, отмеченные ✓ как выученные — во всех темах вместе</p>
+    </div>
+
     <div class="list">
 
       <a class="row" href="01-friendship/">
@@ -139,5 +156,23 @@ footer a{color:inherit}
 </div>
 
 <footer>«Чемоданчик учителя английского» · ОГЭ · Английский язык</footer>
+
+<script>
+const TRACKER_TOPICS = ["01-friendship","02-school","03-free-time","04-health-sport","05-shopping-pocket-money","06-jobs-career","07-holidays-travel","08-city-countryside","09-nature-ecology","10-media-gadgets","11-my-country-uk","12-appearance-character"];
+const TRACKER_PER_TOPIC = 20;
+function renderTracker(){
+  let learned = 0;
+  TRACKER_TOPICS.forEach(id=>{
+    try{
+      const arr = JSON.parse(localStorage.getItem("vocab_"+id+"_learned") || "[]");
+      if(Array.isArray(arr)) learned += arr.length;
+    }catch(e){}
+  });
+  const total = TRACKER_TOPICS.length * TRACKER_PER_TOPIC;
+  document.getElementById("trackerCount").textContent = learned + " / " + total;
+  document.getElementById("trackerFill").style.width = (total ? Math.round(learned/total*100) : 0) + "%";
+}
+renderTracker();
+</script>
 </body>
 </html>

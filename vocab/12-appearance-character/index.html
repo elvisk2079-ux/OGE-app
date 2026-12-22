@@ -68,14 +68,15 @@ section .hint{margin:0 0 14px;color:var(--muted);font-size:14.5px}
 
 .exbox{background:var(--accent-soft);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14.5px}
 .exbox .words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.exbox .wchip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13.5px}
+.exbox .wchip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13.5px;cursor:pointer}
 .exbox .wchip.used{opacity:.35;text-decoration:line-through}
 
 .q{margin:14px 0;padding-bottom:14px;border-bottom:1px dashed var(--line)}
 .q:last-child{border-bottom:none}
 .qn{font-weight:900;color:var(--accent);margin-right:4px}
-select.blank, input.blank{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;color:var(--ink);min-width:140px}
-select.blank:focus, input.blank:focus{outline:none;border-color:var(--accent)}
+.q .slot{display:inline-block;min-width:120px;border:2px solid var(--line);border-radius:10px;padding:4px 10px;text-align:center;cursor:pointer;background:#fff}
+.q .slot.empty{color:var(--muted);font-weight:700}
+.q .slot.filled{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:800}
 .optrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .optbtn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--line);border-radius:99px;padding:7px 14px;background:#fff;cursor:pointer}
 .optbtn.sel{border-color:var(--accent);background:var(--accent-soft)}
@@ -88,7 +89,9 @@ select.blank:focus, input.blank:focus{outline:none;border-color:var(--accent)}
 .result.bad{color:var(--warn)}
 
 .story{font-size:16px;line-height:1.8}
-.story .gap{display:inline-block;min-width:130px;border-bottom:2px solid var(--accent);text-align:center;font-weight:800;color:var(--accent);background:transparent;border-top:none;border-left:none;border-right:none;padding:0 4px}
+.story .gap{display:inline-block;min-width:130px;border-bottom:2px solid var(--accent);text-align:center;font-weight:800;background:transparent;border-top:none;border-left:none;border-right:none;padding:0 4px;cursor:pointer}
+.story .gap.empty{color:var(--muted);font-weight:700}
+.story .gap.filled{color:var(--accent);font-weight:800}
 
 .speaking ul{margin:0 0 14px;padding-left:20px}
 .speaking li{margin:4px 0}
@@ -333,6 +336,48 @@ function randomOther(excludeId){
   return pool[Math.floor(Math.random()*pool.length)].id;
 }
 
+/* click-to-fill word bank: click a chip to drop it into the next empty slot;
+   click a filled slot to return its word to the bank */
+function wireWordBank(box, container){
+  const slots = ()=>Array.from(container.querySelectorAll(".slot"));
+  box.querySelectorAll(".wchip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      if(chip.classList.contains("used")){
+        const slot = slots().find(s=>s.dataset.value===chip.dataset.word);
+        if(slot){ slot.textContent="___"; slot.classList.add("empty"); slot.classList.remove("filled"); delete slot.dataset.value; }
+        chip.classList.remove("used");
+        return;
+      }
+      const empty = slots().find(s=>s.classList.contains("empty"));
+      if(!empty) return;
+      empty.textContent = chip.dataset.word;
+      empty.dataset.value = chip.dataset.word;
+      empty.classList.remove("empty"); empty.classList.add("filled");
+      chip.classList.add("used");
+    });
+  });
+  slots().forEach(slot=>{
+    slot.addEventListener("click", ()=>{
+      if(slot.classList.contains("empty")) return;
+      const word = slot.dataset.value;
+      const chip = Array.from(box.querySelectorAll(".wchip")).find(c=>c.dataset.word===word && c.classList.contains("used"));
+      if(chip) chip.classList.remove("used");
+      slot.textContent="___"; slot.classList.add("empty"); slot.classList.remove("filled"); delete slot.dataset.value;
+    });
+  });
+}
+/* single-choice pill row (tap an answer, like Ex3) */
+function wireChoiceRows(root){
+  root.querySelectorAll(".q").forEach(row=>{
+    row.querySelectorAll(".optbtn").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        row.querySelectorAll(".optbtn").forEach(b=>b.classList.remove("sel"));
+        btn.classList.add("sel");
+      });
+    });
+  });
+}
+
 /* Ex1: gap-fill from box (select) */
 const EX1 = [
   {ids:[7], before:"It only takes a few seconds to ", after:" on someone."},
@@ -348,31 +393,23 @@ const EX1 = [
 ];
 function buildEx1(){
   const box = document.getElementById("ex1words");
-  box.innerHTML = EX1.map(q=>byId(q.ids[0]).en).map(w=>`<span class="wchip">${w}</span>`).join("");
+  box.innerHTML = shuffle(EX1.map(q=>byId(q.ids[0]).en)).map(w=>`<span class="wchip" data-word="${w}">${w}</span>`).join("");
   const root = document.getElementById("ex1q");
-  root.innerHTML = EX1.map((q,i)=>{
-    const opts = shuffle([byId(q.ids[0]).en, byId(randomOther(q.ids[0])).en, byId(randomOther(q.ids[0])).en]);
-    return `<div class="q"><span class="qn">${i+1}.</span>${q.before}
-      <select class="blank" data-q="${i}">
-        <option value="">— выбери —</option>
-        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
-      </select>${q.after}</div>`;
-  }).join("");
+  root.innerHTML = EX1.map((q,i)=>`<div class="q"><span class="qn">${i+1}.</span>${q.before}<span class="slot empty" data-q="${i}">___</span>${q.after}</div>`).join("");
+  wireWordBank(box, root);
 }
 
-/* Ex2: matching meanings (select RU for each EN) — all 20 items */
+/* Ex2: matching meanings (tap the correct RU translation) — all 20 items */
 const EX2_IDS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 function buildEx2(){
   const root = document.getElementById("ex2q");
   root.innerHTML = EX2_IDS.map((id,i)=>{
     const correct = byId(id).ru;
     const opts = shuffle([correct, byId(randomOther(id)).ru, byId(randomOther(id)).ru]);
-    return `<div class="q"><span class="qn">${i+1}.</span><b>${byId(id).en}</b> —
-      <select class="blank" data-q="${i}" data-correct="${correct}">
-        <option value="">— перевод —</option>
-        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
-      </select></div>`;
+    return `<div class="q" data-correct="${correct}"><span class="qn">${i+1}.</span><b>${byId(id).en}</b>
+      <div class="optrow">${opts.map(o=>`<button type="button" class="optbtn" data-val="${o}">${o}</button>`).join("")}</div></div>`;
   }).join("");
+  wireChoiceRows(root);
 }
 
 /* Ex3: choose correct collocation */
@@ -423,28 +460,22 @@ const EX4 = [
   {q:"A: What matters more, looks or character? B: I think ___ matters most.", id:18}
 ];
 function buildEx4(){
-  document.getElementById("ex4words").innerHTML = EX4.map(q=>`<span class="wchip">${byId(q.id).en}</span>`).join("");
-  document.getElementById("ex4q").innerHTML = EX4.map((q,i)=>{
-    const opts = shuffle([byId(q.id).en, byId(randomOther(q.id)).en, byId(randomOther(q.id)).en]);
-    return `<div class="q"><span class="qn">${i+1}.</span>${q.q.replace("___", "")}
-      <select class="blank" data-q="${i}">
-        <option value="">— выбери —</option>
-        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
-      </select></div>`;
-  }).join("");
+  const box = document.getElementById("ex4words");
+  box.innerHTML = shuffle(EX4.map(q=>byId(q.id).en)).map(w=>`<span class="wchip" data-word="${w}">${w}</span>`).join("");
+  const root = document.getElementById("ex4q");
+  root.innerHTML = EX4.map((q,i)=>`<div class="q"><span class="qn">${i+1}.</span>${q.q.replace("___", `<span class="slot empty" data-q="${i}">___</span>`)}</div>`).join("");
+  wireWordBank(box, root);
 }
 
-/* Ex5: translate RU → EN */
+/* Ex5: translate RU → EN (tap the correct English collocation) — all 20 items */
 function buildEx5(){
   const root = document.getElementById("ex5q");
   root.innerHTML = ALL.map((it,i)=>{
     const opts = shuffle([it.en, byId(randomOther(it.id)).en, byId(randomOther(it.id)).en]);
-    return `<div class="q"><span class="qn">${i+1}.</span><b>${it.ru}</b> —
-      <select class="blank" data-q="${i}" data-correct="${it.en}">
-        <option value="">— EN —</option>
-        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
-      </select></div>`;
+    return `<div class="q" data-correct="${it.en}"><span class="qn">${i+1}.</span><b>${it.ru}</b>
+      <div class="optrow">${opts.map(o=>`<button type="button" class="optbtn" data-val="${o}">${o}</button>`).join("")}</div></div>`;
   }).join("");
+  wireChoiceRows(root);
 }
 
 /* Ex6: story with blanks — Nastya and Vera */
@@ -473,53 +504,55 @@ const STORY_PARTS = [
   "."
 ];
 function buildStory(){
-  document.getElementById("storywords").innerHTML = shuffle(STORY_IDS).map(id=>`<span class="wchip">${byId(id).en}</span>`).join("");
+  const box = document.getElementById("storywords");
+  box.innerHTML = shuffle(STORY_IDS.map(id=>byId(id).en)).map(w=>`<span class="wchip" data-word="${w}">${w}</span>`).join("");
   let html = "";
   for(let i=0;i<STORY_PARTS.length;i++){
     html += STORY_PARTS[i];
     if(i < STORY_IDS.length){
-      html += `<select class="blank gap" data-q="${i}">
-        <option value="">…</option>
-        ${shuffle(STORY_IDS.map(id=>byId(id).en)).map(o=>`<option value="${o}">${o}</option>`).join("")}
-      </select>`;
+      html += `<span class="slot gap empty" data-q="${i}">___</span>`;
     }
   }
-  document.getElementById("storytext").innerHTML = html;
+  const container = document.getElementById("storytext");
+  container.innerHTML = html;
+  wireWordBank(box, container);
 }
 
 /* ---------- checking ---------- */
+function checkChoiceRow(row){
+  const sel = row.querySelector(".optbtn.sel");
+  const correct = row.dataset.correct;
+  row.querySelectorAll(".optbtn").forEach(b=>b.classList.remove("right","wrong"));
+  if(!sel) return false;
+  if(sel.dataset.val===correct || sel.dataset.id===correct || sel.textContent===correct){ sel.classList.add("right"); return true; }
+  sel.classList.add("wrong");
+  const c = Array.from(row.querySelectorAll(".optbtn")).find(b=>(b.dataset.val||b.textContent)===correct || b.dataset.id===correct);
+  if(c) c.classList.add("right");
+  return false;
+}
 function checkEx(n){
   if(n===1){
-    let ok=0; document.querySelectorAll("#ex1q select").forEach((s,i)=>{ if(s.value===byId(EX1[i].ids[0]).en) ok++; });
+    let ok=0; document.querySelectorAll("#ex1q .slot").forEach((s,i)=>{ if(s.dataset.value===byId(EX1[i].ids[0]).en) ok++; });
     showResult("ex1res", ok, EX1.length);
   }
   if(n===2){
-    let ok=0; document.querySelectorAll("#ex2q select").forEach(s=>{ if(s.value===s.dataset.correct) ok++; });
+    let ok=0; document.querySelectorAll("#ex2q .q").forEach(row=>{ if(checkChoiceRow(row)) ok++; });
     showResult("ex2res", ok, EX2_IDS.length);
   }
   if(n===3){
-    let ok=0;
-    document.querySelectorAll("#ex3q .q").forEach(row=>{
-      const sel = row.querySelector(".optbtn.sel");
-      const correct = row.dataset.correct;
-      row.querySelectorAll(".optbtn").forEach(b=>b.classList.remove("right","wrong"));
-      if(sel){
-        if(sel.dataset.id===correct){ sel.classList.add("right"); ok++; }
-        else { sel.classList.add("wrong"); row.querySelector(`[data-id="${correct}"]`).classList.add("right"); }
-      }
-    });
+    let ok=0; document.querySelectorAll("#ex3q .q").forEach(row=>{ if(checkChoiceRow(row)) ok++; });
     showResult("ex3res", ok, EX3.length);
   }
   if(n===4){
-    let ok=0; document.querySelectorAll("#ex4q select").forEach((s,i)=>{ if(s.value===byId(EX4[i].id).en) ok++; });
+    let ok=0; document.querySelectorAll("#ex4q .slot").forEach((s,i)=>{ if(s.dataset.value===byId(EX4[i].id).en) ok++; });
     showResult("ex4res", ok, EX4.length);
   }
   if(n===5){
-    let ok=0; document.querySelectorAll("#ex5q select").forEach(s=>{ if(s.value===s.dataset.correct) ok++; });
+    let ok=0; document.querySelectorAll("#ex5q .q").forEach(row=>{ if(checkChoiceRow(row)) ok++; });
     showResult("ex5res", ok, ALL.length);
   }
   if(n===6){
-    let ok=0; document.querySelectorAll("#storytext select").forEach((s,i)=>{ if(s.value===byId(STORY_IDS[i]).en) ok++; });
+    let ok=0; document.querySelectorAll("#storytext .slot").forEach((s,i)=>{ if(s.dataset.value===byId(STORY_IDS[i]).en) ok++; });
     showResult("ex6res", ok, STORY_IDS.length);
   }
 }
