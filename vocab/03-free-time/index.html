@@ -48,6 +48,10 @@ section .hint{margin:0 0 14px;color:var(--muted);font-size:14.5px}
 .mindmap img{display:block;width:100%;height:auto}
 .mindmap .placeholder{padding:28px 16px;text-align:center;color:var(--muted);font-size:14.5px}
 
+/* reading */
+.readtext{font-size:15.5px;line-height:1.75}
+.readtext p{margin:0 0 12px}
+
 /* cards */
 .card-groups{display:flex;flex-direction:column;gap:22px}
 .group-title{font-weight:900;font-size:15px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
@@ -88,8 +92,15 @@ select.blank:focus, input.blank:focus{outline:none;border-color:var(--accent)}
 .result.bad{color:var(--warn)}
 
 /* story / insert-from-box */
-.story{font-size:16px;line-height:1.75}
+.story{font-size:16px;line-height:1.8}
 .story .gap{display:inline-block;min-width:130px;border-bottom:2px solid var(--accent);text-align:center;font-weight:800;color:var(--accent);background:transparent;border-top:none;border-left:none;border-right:none;padding:0 4px}
+
+/* speaking */
+.speaking ul{margin:0 0 14px;padding-left:20px}
+.speaking li{margin:4px 0}
+.phrasebox{background:var(--accent-soft);border-radius:14px;padding:12px 16px}
+.phrasebox .words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.phrasebox .wchip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13.5px}
 
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 34px}
 footer a{color:inherit}
@@ -101,23 +112,26 @@ footer a{color:inherit}
   <header>
     <p class="eyebrow"><a href="../">← Topical Vocabulary</a></p>
     <h1>Тема 3. Free Time</h1>
-    <p class="sub">Хобби, увлечения и досуг · 14 словосочетаний</p>
+    <p class="sub">Хобби и досуг · 20 словосочетаний</p>
   </header>
 
   <div class="progress-bar">
-    <span class="progress-label">Выучено: <b id="progCount">0</b>/14</span>
+    <span class="progress-label">Выучено: <b id="progCount">0</b>/20</span>
     <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
   </div>
 
   <nav class="secnav">
     <a class="back" href="../">← Темы</a>
     <a href="#map">Карта</a>
+    <a href="#read">Текст</a>
     <a href="#cards">Слова</a>
     <a href="#ex1">Упр. 1</a>
     <a href="#ex2">Упр. 2</a>
     <a href="#ex3">Упр. 3</a>
     <a href="#ex4">Упр. 4</a>
-    <a href="#story">Текст</a>
+    <a href="#ex5">Упр. 5</a>
+    <a href="#story">История</a>
+    <a href="#speaking">Монолог</a>
   </nav>
 
   <main>
@@ -127,6 +141,17 @@ footer a{color:inherit}
       <p class="hint">Общая картинка темы — слова и идеи для монолога/письма.</p>
       <div class="mindmap">
         <div class="placeholder">Сюда вставляется карта по теме Free Time (ChatGPT, как в [[ОГЭ грамматика]])</div>
+      </div>
+    </section>
+
+    <section id="read">
+      <h2>Reading · Why Free Time Matters</h2>
+      <p class="hint">Прочитай текст и отметь для себя 5 плюсов свободного времени.</p>
+      <div class="readtext">
+        <p>Free time is an important part of teenage life. After school, homework and other duties, young people need time to relax, enjoy themselves and do something they really like. Free time helps teenagers feel happier, less stressed and more motivated.</p>
+        <p>Teenagers spend their free time in different ways. Some do sport, go cycling or spend time outdoors. Others prefer quieter activities such as reading books, listening to music or taking photos. Many teenagers also like hanging out with friends, going to the cinema or playing board games.</p>
+        <p>Hobbies are not only enjoyable but also useful. They help teenagers develop new skills, become more confident and learn something new. Joining a club or taking part in competitions can help young people meet others with similar interests and make new friends.</p>
+        <p>However, it is important to keep a balance. Spending too much time on social media or surfing the internet can be tiring and unhealthy. A good free-time routine includes both rest and active hobbies. When teenagers use their free time well, they feel more energetic and ready for school.</p>
       </div>
     </section>
 
@@ -170,13 +195,42 @@ footer a{color:inherit}
       <span class="result" id="ex4res"></span>
     </section>
 
+    <section id="ex5">
+      <h2>Упражнение 5 · Translate into English</h2>
+      <p class="hint">Выбери правильный английский вариант для русского словосочетания.</p>
+      <div id="ex5q"></div>
+      <button class="checkbtn" onclick="checkEx(5)">Проверить</button>
+      <span class="result" id="ex5res"></span>
+    </section>
+
     <section id="story">
-      <h2>Упражнение 5 · Insert into the text</h2>
+      <h2>Упражнение 6 · A Story About Free Time</h2>
       <p class="hint">Вставь словосочетания из рамки в пропуски связного текста.</p>
       <div class="exbox">from the box: <div class="words" id="storywords"></div></div>
       <p class="story" id="storytext"></p>
-      <button class="checkbtn" onclick="checkEx(5)">Проверить</button>
-      <span class="result" id="ex5res"></span>
+      <button class="checkbtn" onclick="checkEx(6)">Проверить</button>
+      <span class="result" id="ex6res"></span>
+    </section>
+
+    <section id="speaking" class="speaking">
+      <h2>Speaking · Monologue task</h2>
+      <p class="hint">Расскажи о своём свободном времени, 1.5–2 минуты. Не забудь сказать:</p>
+      <ul>
+        <li>what you usually do in your free time;</li>
+        <li>why hobbies are important for teenagers;</li>
+        <li>whether it is better to spend free time alone or with friends;</li>
+        <li>what your attitude to free time is.</li>
+      </ul>
+      <div class="phrasebox">Useful phrases:
+        <div class="words">
+          <span class="wchip">In my free time I usually...</span>
+          <span class="wchip">I'm really into...</span>
+          <span class="wchip">What I enjoy most is...</span>
+          <span class="wchip">This hobby helps me...</span>
+          <span class="wchip">I think hobbies are important because...</span>
+          <span class="wchip">If I had more free time, I would...</span>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -189,21 +243,29 @@ const TOPIC_ID = "03-free-time";
 
 /* ---------- data ---------- */
 const GROUPS = [
-  { title: "Free Time", items: [
+  { title: "Free Time — часть 1", items: [
     {id:1, en:"spend time outdoors", ru:"проводить время на свежем воздухе", ex:"We often spend time outdoors in summer."},
     {id:2, en:"do sport", ru:"заниматься спортом", ex:"My brother does sport three times a week."},
     {id:3, en:"play board games", ru:"играть в настольные игры", ex:"We play board games with our cousins on Sundays."},
+    {id:4, en:"watch films", ru:"смотреть фильмы", ex:"I like to watch films in the evening."},
     {id:5, en:"listen to music", ru:"слушать музыку", ex:"Many teenagers listen to music after school."},
     {id:6, en:"read books", ru:"читать книги", ex:"She reads books before going to bed."},
     {id:7, en:"hang out with friends", ru:"проводить время с друзьями", ex:"They hang out with friends in the park."},
     {id:8, en:"take photos", ru:"фотографировать", ex:"My hobby is to take photos of nature."},
     {id:9, en:"go cycling", ru:"кататься на велосипеде", ex:"We go cycling at weekends."},
+    {id:10, en:"surf the internet", ru:"сидеть в интернете", ex:"He often surfs the internet for fun."}
+  ]},
+  { title: "Free Time — часть 2", items: [
     {id:11, en:"try a new hobby", ru:"пробовать новое хобби", ex:"I want to try a new hobby this year."},
-    {id:12, en:"join a club", ru:"вступить в клуб / кружок", ex:"She joined a drama club at school."},
-    {id:13, en:"take part in competitions", ru:"принимать участие в соревнованиях / конкурсах", ex:"Our team takes part in competitions every spring."},
+    {id:12, en:"join a club", ru:"вступить в клуб", ex:"She joined a drama club at school."},
+    {id:13, en:"take part in competitions", ru:"принимать участие в соревнованиях", ex:"Our team takes part in competitions every spring."},
+    {id:14, en:"stay at home", ru:"оставаться дома", ex:"On rainy days I usually stay at home."},
+    {id:15, en:"relax after school", ru:"отдыхать после школы", ex:"A short walk helps me relax after school."},
     {id:16, en:"enjoy creative activities", ru:"любить творческие занятия", ex:"My sister enjoys creative activities such as drawing."},
     {id:17, en:"spend time on social media", ru:"проводить время в соцсетях", ex:"Many teenagers spend time on social media every day."},
-    {id:19, en:"go to the cinema", ru:"ходить в кино", ex:"We go to the cinema once a month."}
+    {id:18, en:"learn something new", ru:"узнавать что-то новое", ex:"I watch videos to learn something new."},
+    {id:19, en:"go to the cinema", ru:"ходить в кино", ex:"We go to the cinema once a month."},
+    {id:20, en:"have a busy schedule", ru:"иметь плотный график", ex:"I have a busy schedule during the school year."}
   ]}
 ];
 const ALL = GROUPS.flatMap(g=>g.items);
@@ -263,8 +325,6 @@ function renderCards(){
   });
 }
 function speak(text){
-  // Pre-recorded audio goes in ./audio/<id>.mp3 once generated (Gemini TTS).
-  // Fallback to the device voice only when no file is present yet.
   try{
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-GB";
@@ -279,14 +339,18 @@ function randomOther(excludeId){
   return pool[Math.floor(Math.random()*pool.length)].id;
 }
 
-/* Ex1: gap-fill from box (select) */
+/* Ex1: gap-fill from box (select) — all 10 original sentences */
 const EX1 = [
-  {ids:[9], before:"At the weekend we like to ", after:" in the park."},
-  {ids:[2], before:"My cousin ", after:" three times a week to stay fit."},
-  {ids:[3], before:"On rainy evenings we often ", after:" with the whole family."},
-  {ids:[6], before:"I always ", after:" before going to sleep."},
-  {ids:[11], before:"She decided to ", after:" and joined a dance class."},
-  {ids:[17], before:"Many teenagers ", after:" for hours instead of doing something active."}
+  {ids:[9], before:"On sunny days we like to ", after:" in the forest."},
+  {ids:[2], before:"My sister often ", after:" because it helps her stay fit."},
+  {ids:[15], before:"After difficult lessons, I need to ", after:" and forget about homework for a while."},
+  {ids:[14], before:"When the weather is bad, many people prefer to ", after:" and watch TV."},
+  {ids:[12], before:"I want to ", after:" at school because I love acting."},
+  {ids:[7], before:"Teenagers often ", after:" in the park after classes."},
+  {ids:[8], before:"Some people ", after:" as a hobby and post their pictures online."},
+  {ids:[5], before:"I usually ", after:" while I do my homework."},
+  {ids:[6], before:"My grandfather still loves to ", after:" before bed."},
+  {ids:[18], before:"Travel and new experiences help us ", after:"."}
 ];
 function buildEx1(){
   const box = document.getElementById("ex1words");
@@ -302,8 +366,8 @@ function buildEx1(){
   }).join("");
 }
 
-/* Ex2: matching meanings (select RU for each EN) */
-const EX2_IDS = [1,5,7,8,12,13,16,19];
+/* Ex2: matching meanings (select RU for each EN) — all 20 items */
+const EX2_IDS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 function buildEx2(){
   const root = document.getElementById("ex2q");
   root.innerHTML = EX2_IDS.map((id,i)=>{
@@ -319,12 +383,18 @@ function buildEx2(){
 
 /* Ex3: choose correct collocation (two options, first id is always correct) */
 const EX3 = [
-  {sentence:"On sunny days we like to ___ in the countryside.", a:1, b:19},
-  {sentence:"My brother ___ every morning before school.", a:2, b:6},
-  {sentence:"We often ___ with cousins on Sundays.", a:3, b:9},
-  {sentence:"She ___ because she loves painting and drawing.", a:16, b:8},
-  {sentence:"Our school team ___ every spring.", a:13, b:12},
-  {sentence:"On Saturdays we usually ___ to watch a new film.", a:19, b:17}
+  {sentence:"On sunny weekends we like to ___.", a:1, b:10},
+  {sentence:"My brother ___ three times a week to stay fit.", a:2, b:6},
+  {sentence:"We often ___ with our cousins on Sunday evenings.", a:3, b:19},
+  {sentence:"I enjoy a good film, so at night I often ___.", a:4, b:2},
+  {sentence:"She relaxes by ___ after a long day.", a:5, b:10},
+  {sentence:"Before bed, I like to ___.", a:6, b:12},
+  {sentence:"At the weekend, teenagers often ___ in the park.", a:7, b:20},
+  {sentence:"My cousin loves nature, so she often ___.", a:8, b:14},
+  {sentence:"We ___ along the river every weekend.", a:9, b:4},
+  {sentence:"He spends too much time at his laptop because he likes to ___.", a:10, b:12},
+  {sentence:"This year I decided to ___ — I am learning to paint.", a:11, b:20},
+  {sentence:"After school she ___ because she enjoys volleyball.", a:12, b:14}
 ];
 function buildEx3(){
   const root = document.getElementById("ex3q");
@@ -347,12 +417,16 @@ function buildEx3(){
 
 /* Ex4: mini-dialogues from box */
 const EX4 = [
-  {q:"A: What do you do at weekends? B: I love to ___ and ride my bike in the park.", id:9},
-  {q:"A: What can shy teenagers do to make friends? B: They can ___ at school.", id:12},
-  {q:"A: Where do you like to see new films? B: I prefer to ___ with my friends.", id:19},
-  {q:"A: What does your sister do in her free time? B: She ___, such as drawing and making cards.", id:16},
-  {q:"A: Why does your class train so much? B: Because we ___ every year.", id:13},
-  {q:"A: What do you usually do in the evening? B: I like to ___ before bed.", id:6}
+  {q:"A: What do you usually do after school? B: I like to ___ with my classmates.", id:7},
+  {q:"A: Do you play any sport? B: Yes, I ___ twice a week.", id:2},
+  {q:"A: What is your favourite rainy-day activity? B: I usually ___ and watch a film.", id:14},
+  {q:"A: Why did you join the photography club? B: Because I love to ___.", id:8},
+  {q:"A: How do you relax after lessons? B: I usually ___ with some music.", id:15},
+  {q:"A: Do you want to start something new this year? B: Yes, I would like to ___.", id:11},
+  {q:"A: What will your team do next month? B: We will ___ in a regional tournament.", id:13},
+  {q:"A: Why do you like your art class? B: Because I ___ there.", id:16},
+  {q:"A: Do you often go out at weekends? B: Yes, we usually ___.", id:19},
+  {q:"A: Are you busy this term? B: Very — I ___ with school and clubs.", id:20}
 ];
 function buildEx4(){
   document.getElementById("ex4words").innerHTML = EX4.map(q=>`<span class="wchip">${byId(q.id).en}</span>`).join("");
@@ -366,20 +440,43 @@ function buildEx4(){
   }).join("");
 }
 
-/* Ex5: story with blanks (insert from box) */
-const STORY_IDS = [1,9,6,5,3,11,13,17,7,19];
+/* Ex5: translate RU → EN (select correct English collocation) — all 20 items */
+function buildEx5(){
+  const root = document.getElementById("ex5q");
+  root.innerHTML = ALL.map((it,i)=>{
+    const opts = shuffle([it.en, byId(randomOther(it.id)).en, byId(randomOther(it.id)).en]);
+    return `<div class="q"><span class="qn">${i+1}.</span><b>${it.ru}</b> —
+      <select class="blank" data-q="${i}" data-correct="${it.en}">
+        <option value="">— EN —</option>
+        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
+      </select></div>`;
+  }).join("");
+}
+
+/* Ex6: story with blanks (insert from box) — Mila, Artyom and Lena */
+const STORY_IDS = [1,9,7,2,6,5,8,3,4, 11,12,13,15,18,14,17,20,10,16,19];
 const STORY_PARTS = [
-  "Mila and her friends had a very busy school year, so at the weekend they always tried to ",
-  ". Artyom loved ",
-  " and often rode his bike with his cousin. Lena preferred quieter activities: she liked to ",
+  "Mila, Artyom and Lena were close friends who loved to ",
+  " together after school. On warm days they liked to ",
+  " along the river, and sometimes they just ",
+  " in the yard, talking and laughing. Artyom was crazy about football, so he always tried to ",
+  " every afternoon. Lena preferred quieter activities — she enjoyed ",
   " and ",
-  " in the evening. On rainy days the three friends would ",
-  " together and talk for hours. Mila decided to ",
-  " and joined the school photo club, because she enjoyed taking pictures of parks and animals. Artyom wanted to ",
-  " in spring with his cycling team. They all agreed that spending too much time to ",
-  " was not very healthy, so sometimes they preferred to ",
-  " with their classmates or simply ",
-  " at the weekend."
+  " in her room. Mila's biggest passion was photography: she loved to ",
+  " of the sunset. On rainy days, the three friends would ",
+  " or just ",
+  " at home. One day, Artyom suggested that they ",
+  " together, and they decided to ",
+  " at the community centre. Soon they wanted to ",
+  " with their new skills. Lena said it helped her ",
+  ", and Mila added that it was a great way to ",
+  ". Sometimes, when they had too much homework, they had to ",
+  " instead, or ",
+  " just to unwind for a few minutes — though they knew that having ",
+  " meant they should be careful not to ",
+  " for too long. In the end, they all agreed that the best free-time activities were the ones where they could ",
+  ", like their weekly trip to ",
+  "."
 ];
 function buildStory(){
   document.getElementById("storywords").innerHTML = shuffle(STORY_IDS).map(id=>`<span class="wchip">${byId(id).en}</span>`).join("");
@@ -424,8 +521,12 @@ function checkEx(n){
     showResult("ex4res", ok, EX4.length);
   }
   if(n===5){
+    let ok=0; document.querySelectorAll("#ex5q select").forEach(s=>{ if(s.value===s.dataset.correct) ok++; });
+    showResult("ex5res", ok, ALL.length);
+  }
+  if(n===6){
     let ok=0; document.querySelectorAll("#storytext select").forEach((s,i)=>{ if(s.value===byId(STORY_IDS[i]).en) ok++; });
-    showResult("ex5res", ok, STORY_IDS.length);
+    showResult("ex6res", ok, STORY_IDS.length);
   }
 }
 function showResult(elId, ok, total){
@@ -437,7 +538,7 @@ function showResult(elId, ok, total){
 /* ---------- init ---------- */
 renderProgress();
 renderCards();
-buildEx1(); buildEx2(); buildEx3(); buildEx4(); buildStory();
+buildEx1(); buildEx2(); buildEx3(); buildEx4(); buildEx5(); buildStory();
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Health &amp; Sport · Topical Vocabulary · ОГЭ</title>
+<title>Health & Sport · Topical Vocabulary · ОГЭ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
@@ -48,6 +48,10 @@ section .hint{margin:0 0 14px;color:var(--muted);font-size:14.5px}
 .mindmap img{display:block;width:100%;height:auto}
 .mindmap .placeholder{padding:28px 16px;text-align:center;color:var(--muted);font-size:14.5px}
 
+/* reading */
+.readtext{font-size:15.5px;line-height:1.75}
+.readtext p{margin:0 0 12px}
+
 /* cards */
 .card-groups{display:flex;flex-direction:column;gap:22px}
 .group-title{font-weight:900;font-size:15px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
@@ -88,8 +92,15 @@ select.blank:focus, input.blank:focus{outline:none;border-color:var(--accent)}
 .result.bad{color:var(--warn)}
 
 /* story / insert-from-box */
-.story{font-size:16px;line-height:1.75}
+.story{font-size:16px;line-height:1.8}
 .story .gap{display:inline-block;min-width:130px;border-bottom:2px solid var(--accent);text-align:center;font-weight:800;color:var(--accent);background:transparent;border-top:none;border-left:none;border-right:none;padding:0 4px}
+
+/* speaking */
+.speaking ul{margin:0 0 14px;padding-left:20px}
+.speaking li{margin:4px 0}
+.phrasebox{background:var(--accent-soft);border-radius:14px;padding:12px 16px}
+.phrasebox .words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.phrasebox .wchip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13.5px}
 
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 34px}
 footer a{color:inherit}
@@ -100,24 +111,27 @@ footer a{color:inherit}
 <div class="wrap">
   <header>
     <p class="eyebrow"><a href="../">← Topical Vocabulary</a></p>
-    <h1>Тема 4. Health &amp; Sport</h1>
-    <p class="sub">Здоровый образ жизни, спорт и фитнес · 14 словосочетаний</p>
+    <h1>Тема 4. Health & Sport</h1>
+    <p class="sub">Здоровье и спорт · 20 словосочетаний</p>
   </header>
 
   <div class="progress-bar">
-    <span class="progress-label">Выучено: <b id="progCount">0</b>/14</span>
+    <span class="progress-label">Выучено: <b id="progCount">0</b>/20</span>
     <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
   </div>
 
   <nav class="secnav">
     <a class="back" href="../">← Темы</a>
     <a href="#map">Карта</a>
+    <a href="#read">Текст</a>
     <a href="#cards">Слова</a>
     <a href="#ex1">Упр. 1</a>
     <a href="#ex2">Упр. 2</a>
     <a href="#ex3">Упр. 3</a>
     <a href="#ex4">Упр. 4</a>
-    <a href="#story">Текст</a>
+    <a href="#ex5">Упр. 5</a>
+    <a href="#story">История</a>
+    <a href="#speaking">Монолог</a>
   </nav>
 
   <main>
@@ -126,7 +140,18 @@ footer a{color:inherit}
       <h2>Mind map</h2>
       <p class="hint">Общая картинка темы — слова и идеи для монолога/письма.</p>
       <div class="mindmap">
-        <div class="placeholder">Сюда вставляется карта по теме Health &amp; Sport (ChatGPT, как в [[ОГЭ грамматика]])</div>
+        <div class="placeholder">Сюда вставляется карта по теме Health & Sport (ChatGPT, как в [[ОГЭ грамматика]])</div>
+      </div>
+    </section>
+
+    <section id="read">
+      <h2>Reading · Why Health Matters</h2>
+      <p class="hint">Прочитай текст и отметь для себя 5 привычек здорового образа жизни.</p>
+      <div class="readtext">
+        <p>Health is one of the most important things in a person's life. Teenagers who take care of their health usually feel more energetic, study better and enjoy life more. A healthy lifestyle is not difficult — it is mostly about simple daily habits.</p>
+        <p>First of all, it is important to eat a balanced diet and avoid junk food. Doctors also say that teenagers must get enough sleep, because tiredness affects both mood and memory. Regular exercise — whether it is going to the gym, doing morning exercises or taking up a sport — helps the body stay strong and keeps people fit.</p>
+        <p>Of course, nobody can avoid illness completely. Sometimes people catch a cold or simply feel under the weather. In such cases, it is wise to see a doctor, drink plenty of water and rest until they fully recover.</p>
+        <p>In the end, a healthy lifestyle is a combination of good habits: balanced meals, enough sleep, regular movement and quick action when something goes wrong. Teenagers who follow these simple rules usually stay in shape for many years.</p>
       </div>
     </section>
 
@@ -170,40 +195,77 @@ footer a{color:inherit}
       <span class="result" id="ex4res"></span>
     </section>
 
+    <section id="ex5">
+      <h2>Упражнение 5 · Translate into English</h2>
+      <p class="hint">Выбери правильный английский вариант для русского словосочетания.</p>
+      <div id="ex5q"></div>
+      <button class="checkbtn" onclick="checkEx(5)">Проверить</button>
+      <span class="result" id="ex5res"></span>
+    </section>
+
     <section id="story">
-      <h2>Упражнение 5 · Insert into the text</h2>
+      <h2>Упражнение 6 · A Story About Health</h2>
       <p class="hint">Вставь словосочетания из рамки в пропуски связного текста.</p>
       <div class="exbox">from the box: <div class="words" id="storywords"></div></div>
       <p class="story" id="storytext"></p>
-      <button class="checkbtn" onclick="checkEx(5)">Проверить</button>
-      <span class="result" id="ex5res"></span>
+      <button class="checkbtn" onclick="checkEx(6)">Проверить</button>
+      <span class="result" id="ex6res"></span>
+    </section>
+
+    <section id="speaking" class="speaking">
+      <h2>Speaking · Monologue task</h2>
+      <p class="hint">Расскажи о здоровье и спорте, 1.5–2 минуты. Не забудь сказать:</p>
+      <ul>
+        <li>why health is important for teenagers;</li>
+        <li>what habits make up a healthy lifestyle;</li>
+        <li>what sport or exercise you do;</li>
+        <li>what your attitude to a healthy lifestyle is.</li>
+      </ul>
+      <div class="phrasebox">Useful phrases:
+        <div class="words">
+          <span class="wchip">In my opinion...</span>
+          <span class="wchip">I try to...</span>
+          <span class="wchip">A healthy lifestyle means...</span>
+          <span class="wchip">I think it is important to...</span>
+          <span class="wchip">As for sport, I...</span>
+          <span class="wchip">If I feel unwell, I...</span>
+        </div>
+      </div>
     </section>
 
   </main>
 </div>
 
-<footer>ОГЭ · Topical Vocabulary · Health &amp; Sport</footer>
+<footer>ОГЭ · Topical Vocabulary · Health & Sport</footer>
 
 <script>
 const TOPIC_ID = "04-health-sport";
 
 /* ---------- data ---------- */
 const GROUPS = [
-  { title: "Health & Sport", items: [
-    {id:1, en:"eat a balanced diet", ru:"питаться сбалансированно", ex:"I try to eat a balanced diet every day."},
-    {id:2, en:"a healthy lifestyle", ru:"здоровый образ жизни", ex:"A healthy lifestyle helps you feel energetic."},
-    {id:3, en:"get enough sleep", ru:"высыпаться", ex:"Teenagers should get enough sleep every night."},
-    {id:4, en:"avoid junk food", ru:"избегать вредной еды", ex:"It's a good idea to avoid junk food."},
-    {id:5, en:"a sweet tooth", ru:"сладкоежка", ex:"My sister has a sweet tooth and loves cakes."},
-    {id:6, en:"keep fit", ru:"поддерживать форму", ex:"Playing football helps me keep fit."},
-    {id:7, en:"go to the gym", ru:"ходить в спортзал", ex:"He goes to the gym three times a week."},
-    {id:8, en:"work out regularly", ru:"регулярно тренироваться", ex:"If you work out regularly, you feel stronger."},
+  { title: "Health & Sport — часть 1", items: [
+    {id:1, en:"eat a balanced diet", ru:"питаться сбалансированно", ex:"A balanced diet keeps you healthy and full of energy."},
+    {id:2, en:"a healthy lifestyle", ru:"здоровый образ жизни", ex:"Sonya always tries to lead a healthy lifestyle."},
+    {id:3, en:"get enough sleep", ru:"высыпаться", ex:"Teenagers need to get enough sleep every night."},
+    {id:4, en:"avoid junk food", ru:"избегать вредной еды", ex:"Doctors advise people to avoid junk food."},
+    {id:5, en:"have a sweet tooth", ru:"любить сладкое", ex:"My brother has a sweet tooth and loves cakes."},
+    {id:6, en:"keep fit", ru:"поддерживать физическую форму", ex:"Regular exercise helps you keep fit."},
+    {id:7, en:"go to the gym", ru:"ходить в спортзал", ex:"She goes to the gym three times a week."},
+    {id:8, en:"work out regularly", ru:"регулярно тренироваться", ex:"He works out regularly to stay strong."},
     {id:9, en:"do morning exercises", ru:"делать утреннюю зарядку", ex:"I do morning exercises before breakfast."},
-    {id:10, en:"take up a sport", ru:"начать заниматься спортом", ex:"She decided to take up a new sport this year."},
-    {id:11, en:"catch a cold", ru:"простудиться", ex:"I caught a cold after walking in the rain."},
-    {id:12, en:"feel under the weather", ru:"неважно себя чувствовать", ex:"I'm feeling a bit under the weather today."},
-    {id:13, en:"see a doctor", ru:"обратиться к врачу", ex:"You should see a doctor about that cough."},
-    {id:14, en:"recover from an illness", ru:"восстановиться после болезни", ex:"It took him a week to recover from an illness."}
+    {id:10, en:"take up a sport", ru:"начать заниматься спортом", ex:"Last year he took up a sport he had never tried before."}
+  ]},
+  { title: "Health & Sport — часть 2", items: [
+    {id:11, en:"catch a cold", ru:"простудиться", ex:"She caught a cold after walking in the rain."},
+    {id:12, en:"feel under the weather", ru:"неважно себя чувствовать", ex:"I feel under the weather today, so I'll stay home."},
+    {id:13, en:"see a doctor", ru:"обратиться к врачу", ex:"If the pain continues, you should see a doctor."},
+    {id:14, en:"recover from an illness", ru:"выздороветь после болезни", ex:"It took him a week to recover from an illness."},
+    {id:15, en:"drink plenty of water", ru:"пить много воды", ex:"Drinking plenty of water keeps your body healthy."},
+    {id:16, en:"give up bad habits", ru:"отказаться от вредных привычек", ex:"Giving up bad habits improves your health."},
+    {id:17, en:"boost the immune system", ru:"укреплять иммунитет", ex:"Vitamin C helps boost the immune system."},
+    {id:18, en:"lead an active life", ru:"вести активный образ жизни", ex:"Many teenagers lead an active life with sport and hobbies."},
+    {id:19, en:"take vitamins", ru:"принимать витамины", ex:"In winter, my mum tells me to take vitamins."},
+    {id:20, en:"stay in shape", ru:"поддерживать форму", ex:"Swimming is a great way to stay in shape."}
   ]}
 ];
 const ALL = GROUPS.flatMap(g=>g.items);
@@ -263,8 +325,6 @@ function renderCards(){
   });
 }
 function speak(text){
-  // Pre-recorded audio goes in ./audio/<id>.mp3 once generated (Gemini TTS).
-  // Fallback to the device voice only when no file is present yet.
   try{
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-GB";
@@ -274,15 +334,23 @@ function speak(text){
 
 /* ---------- exercise helpers ---------- */
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function randomOther(excludeId){
+  const pool = ALL.filter(x=>x.id!==excludeId);
+  return pool[Math.floor(Math.random()*pool.length)].id;
+}
 
 /* Ex1: gap-fill from box (select) */
 const EX1 = [
-  {ids:[9], before:"Every morning before school I ", after:" to wake up properly."},
-  {ids:[7], before:"My brother ", after:" because he wants to build muscle."},
-  {ids:[4], before:"The doctor told me to ", after:" and eat more vegetables."},
-  {ids:[3], before:"If you don't ", after:", you feel tired all day at school."},
-  {ids:[11], before:"I ", after:" last week and stayed at home for two days."},
-  {ids:[13], before:"If the pain doesn't go away, you should ", after:"."}
+  {ids:[6], before:"Regular exercise helps you ", after:"."},
+  {ids:[3], before:"Teenagers need to ", after:" every night."},
+  {ids:[4], before:"Doctors advise people to ", after:"."},
+  {ids:[7], before:"She ", after:" three times a week."},
+  {ids:[9], before:"I ", after:" before breakfast."},
+  {ids:[10], before:"Last year he decided to ", after:" he had never tried before."},
+  {ids:[11], before:"She ", after:" after walking in the rain."},
+  {ids:[13], before:"If the pain continues, you should ", after:"."},
+  {ids:[15], before:"", after:" keeps your body healthy."},
+  {ids:[20], before:"Swimming is a great way to ", after:"."}
 ];
 function buildEx1(){
   const box = document.getElementById("ex1words");
@@ -297,13 +365,9 @@ function buildEx1(){
       </select>${q.after}</div>`;
   }).join("");
 }
-function randomOther(excludeId){
-  const pool = ALL.filter(x=>x.id!==excludeId);
-  return pool[Math.floor(Math.random()*pool.length)].id;
-}
 
-/* Ex2: matching meanings (select RU for each EN) */
-const EX2_IDS = [1,2,5,6,8,10,12,14];
+/* Ex2: matching meanings (select RU for each EN) — all 20 items */
+const EX2_IDS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 function buildEx2(){
   const root = document.getElementById("ex2q");
   root.innerHTML = EX2_IDS.map((id,i)=>{
@@ -317,13 +381,20 @@ function buildEx2(){
   }).join("");
 }
 
-/* Ex3: choose correct collocation (two options) */
+/* Ex3: choose correct collocation */
 const EX3 = [
-  {sentence:"When I moved to a new school, it took time to ___ again.", a:9, b:11},
-  {sentence:"She decided to ___ instead of watching TV every evening.", a:7, b:4},
-  {sentence:"After the marathon, it took him weeks to ___.", a:14, b:2},
-  {sentence:"My grandmother always says it's important to ___.", a:3, b:13},
-  {sentence:"He felt sick, so his mum told him to ___.", a:13, b:6}
+  {sentence:"Regular exercise helps you ___.", a:6, b:11},
+  {sentence:"Teenagers need to ___ every night.", a:3, b:5},
+  {sentence:"Doctors advise people to ___.", a:4, b:8},
+  {sentence:"She ___ three times a week.", a:7, b:13},
+  {sentence:"He ___ to stay strong.", a:8, b:11},
+  {sentence:"I ___ before breakfast every day.", a:9, b:19},
+  {sentence:"Last year he ___ he had never tried before.", a:10, b:14},
+  {sentence:"She ___ after walking in the rain without a coat.", a:11, b:6},
+  {sentence:"If the pain continues, you should ___.", a:13, b:16},
+  {sentence:"It took him a week to ___.", a:14, b:17},
+  {sentence:"Vitamin C helps ___.", a:17, b:5},
+  {sentence:"Swimming is a great way to ___.", a:20, b:1}
 ];
 function buildEx3(){
   const root = document.getElementById("ex3q");
@@ -346,10 +417,16 @@ function buildEx3(){
 
 /* Ex4: mini-dialogues from box */
 const EX4 = [
-  {q:"A: What do you do to stay healthy? B: I ___ every morning.", id:9},
-  {q:"A: Why didn't you come to school yesterday? B: I ___ and stayed in bed.", id:11},
-  {q:"A: You don't look well. B: Yes, I ___ a bit today.", id:12},
-  {q:"A: Do you go to the gym? B: Yes, I ___ three times a week.", id:8}
+  {q:"A: Why do you look so tired? B: I didn't ___ last night.", id:3},
+  {q:"A: Do you go to the gym often? B: Yes, I ___.", id:7},
+  {q:"A: What is wrong with you today? B: I ___, so I'm staying home.", id:12},
+  {q:"A: Why did you stay home from school? B: I ___ yesterday.", id:11},
+  {q:"A: What do you do to stay healthy? B: I try to ___.", id:1},
+  {q:"A: Does your brother like sweets? B: Yes, he ___.", id:5},
+  {q:"A: What sport did you start this year? B: I ___ — tennis.", id:10},
+  {q:"A: Why do you take vitamins every winter? B: To ___.", id:17},
+  {q:"A: How do you manage to ___? B: By swimming and eating well.", id:20},
+  {q:"A: What should I do if my cough doesn't go away? B: You should ___.", id:13}
 ];
 function buildEx4(){
   document.getElementById("ex4words").innerHTML = EX4.map(q=>`<span class="wchip">${byId(q.id).en}</span>`).join("");
@@ -363,15 +440,43 @@ function buildEx4(){
   }).join("");
 }
 
-/* Ex5: story with blanks (insert from box) */
-const STORY_IDS = [2,6,10,4,1,11,13,14];
+/* Ex5: translate RU → EN */
+function buildEx5(){
+  const root = document.getElementById("ex5q");
+  root.innerHTML = ALL.map((it,i)=>{
+    const opts = shuffle([it.en, byId(randomOther(it.id)).en, byId(randomOther(it.id)).en]);
+    return `<div class="q"><span class="qn">${i+1}.</span><b>${it.ru}</b> —
+      <select class="blank" data-q="${i}" data-correct="${it.en}">
+        <option value="">— EN —</option>
+        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
+      </select></div>`;
+  }).join("");
+}
+
+/* Ex6: story with blanks — Sonya and Olya */
+const STORY_IDS = [2,9,7,10,6,3,1,4,5,8, 11,12,13,15,14,16,19,17,18,20];
 const STORY_PARTS = [
-  "Last year Max decided to change his ", " and take his health more seriously.",
-  " He started doing sport every week to ", " and even decided to ",
-  " swimming, which he had never tried before.", " He also tried to ",
-  " and stopped buying sweets after school, choosing fruit instead.", " One winter he ",
-  ", so he had to ", " and stay at home for a few days.", " It took him about a week to ",
-  ", but after that he felt stronger than before."
+  "Sonya always tried to lead ",
+  ". Every morning she ",
+  " before school, and twice a week she ",
+  " with her friend Olya. Olya preferred to ",
+  " instead — she joined the school volleyball team and trained hard to ",
+  ". Both girls knew that teenagers must ",
+  ", so they tried not to stay up too late. Sonya also tried to ",
+  " and to ",
+  ", even though her little brother ",
+  " and always asked for cake. To stay strong, Olya ",
+  " at home too. One winter, Sonya ",
+  " after walking home in the rain without a coat. For two days she ",
+  " and stayed in bed. Her mother told her to ",
+  ", and the doctor said she should ",
+  " and rest. It took her almost a week to ",
+  ". After that, Sonya decided to ",
+  " like skipping breakfast, and she started to ",
+  " every morning to ",
+  ". Olya told her that regular training helped her ",
+  " and ",
+  ", and Sonya agreed that taking care of your health is the best habit of all."
 ];
 function buildStory(){
   document.getElementById("storywords").innerHTML = shuffle(STORY_IDS).map(id=>`<span class="wchip">${byId(id).en}</span>`).join("");
@@ -416,8 +521,12 @@ function checkEx(n){
     showResult("ex4res", ok, EX4.length);
   }
   if(n===5){
+    let ok=0; document.querySelectorAll("#ex5q select").forEach(s=>{ if(s.value===s.dataset.correct) ok++; });
+    showResult("ex5res", ok, ALL.length);
+  }
+  if(n===6){
     let ok=0; document.querySelectorAll("#storytext select").forEach((s,i)=>{ if(s.value===byId(STORY_IDS[i]).en) ok++; });
-    showResult("ex5res", ok, STORY_IDS.length);
+    showResult("ex6res", ok, STORY_IDS.length);
   }
 }
 function showResult(elId, ok, total){
@@ -429,7 +538,7 @@ function showResult(elId, ok, total){
 /* ---------- init ---------- */
 renderProgress();
 renderCards();
-buildEx1(); buildEx2(); buildEx3(); buildEx4(); buildStory();
+buildEx1(); buildEx2(); buildEx3(); buildEx4(); buildEx5(); buildStory();
 </script>
 </body>
 </html>
