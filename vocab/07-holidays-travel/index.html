@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Holidays & Travel · Topical Vocabulary · ОГЭ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  --paper:#F6F7FB;--card:#FFFFFF;--ink:#20242C;--muted:#6B7280;--line:#E4E7EE;
+  --accent:#3454D1;--accent-soft:#E7ECFB;
+  --ok:#2E8B57;--ok-soft:#E3F3E9;
+  --warn:#B3541E;--warn-soft:#FBEAE0;
+  --r:18px;
+  --font:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+a{color:var(--accent)}
+
+header{padding:24px 0 6px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 8px}
+.eyebrow a{color:inherit;text-decoration:none}
+h1{font-weight:900;font-size:clamp(24px,7vw,34px);line-height:1.12;margin:0 0 8px}
+.sub{margin:0;color:var(--muted);font-size:15.5px}
+
+.progress-bar{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 0;display:flex;align-items:center;gap:12px}
+.progress-track{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:var(--ok);border-radius:99px;transition:width .3s ease;width:0%}
+.progress-label{font-weight:800;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.progress-label b{color:var(--ok)}
+
+nav.secnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:2px solid var(--line);margin:16px -16px 0;padding:8px 16px 10px;display:flex;gap:8px;overflow-x:auto}
+nav.secnav a{flex:none;font-weight:800;font-size:13.5px;color:var(--muted);text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:7px 14px}
+nav.secnav a.back{color:#fff;background:var(--accent);border-color:var(--accent)}
+
+main{padding:16px 0 10px}
+section{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px clamp(12px,3vw,22px) 20px;margin-top:18px;scroll-margin-top:60px}
+section h2{font-size:clamp(17px,4.5vw,20px);margin:0 0 4px;font-weight:900}
+section .hint{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+
+/* mind map placeholder */
+.mindmap{border-radius:16px;overflow:hidden;border:2px dashed var(--line);background:var(--accent-soft)}
+.mindmap img{display:block;width:100%;height:auto}
+.mindmap .placeholder{padding:28px 16px;text-align:center;color:var(--muted);font-size:14.5px}
+
+/* reading */
+.readtext{font-size:15.5px;line-height:1.75}
+.readtext p{margin:0 0 12px}
+
+/* cards */
+.card-groups{display:flex;flex-direction:column;gap:22px}
+.group-title{font-weight:900;font-size:15px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flashcard{aspect-ratio:1/1;perspective:900px;cursor:pointer}
+.flashcard .inner{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d}
+.flashcard.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;backface-visibility:hidden;border:2px solid var(--line)}
+.face.front{background:#fff}
+.face.back{background:var(--accent-soft);transform:rotateY(180deg);border-color:var(--accent)}
+.face .en{font-weight:800;font-size:15.5px;line-height:1.25}
+.face .ru{font-weight:700;font-size:15px;color:var(--accent)}
+.face .ex{margin-top:6px;font-size:12px;color:var(--muted);font-style:italic;line-height:1.3}
+.speak{margin-top:8px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-size:14px}
+.card-check{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;color:transparent}
+.card-check.on{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* exercises */
+.exbox{background:var(--accent-soft);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14.5px}
+.exbox .words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.exbox .wchip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13.5px}
+.exbox .wchip.used{opacity:.35;text-decoration:line-through}
+
+.q{margin:14px 0;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:none}
+.qn{font-weight:900;color:var(--accent);margin-right:4px}
+select.blank, input.blank{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;color:var(--ink);min-width:140px}
+select.blank:focus, input.blank:focus{outline:none;border-color:var(--accent)}
+.optrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.optbtn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--line);border-radius:99px;padding:7px 14px;background:#fff;cursor:pointer}
+.optbtn.sel{border-color:var(--accent);background:var(--accent-soft)}
+.optbtn.right{border-color:var(--ok);background:var(--ok-soft)}
+.optbtn.wrong{border-color:var(--warn);background:var(--warn-soft)}
+
+.checkbtn{font:inherit;font-weight:900;font-size:14.5px;border:none;border-radius:99px;background:var(--accent);color:#fff;padding:10px 22px;cursor:pointer;margin-top:4px}
+.result{font-weight:800;font-size:14.5px;margin-left:10px}
+.result.ok{color:var(--ok)}
+.result.bad{color:var(--warn)}
+
+/* story / insert-from-box */
+.story{font-size:16px;line-height:1.8}
+.story .gap{display:inline-block;min-width:130px;border-bottom:2px solid var(--accent);text-align:center;font-weight:800;color:var(--accent);background:transparent;border-top:none;border-left:none;border-right:none;padding:0 4px}
+
+/* speaking */
+.speaking ul{margin:0 0 14px;padding-left:20px}
+.speaking li{margin:4px 0}
+.phrasebox{background:var(--accent-soft);border-radius:14px;padding:12px 16px}
+.phrasebox .words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.phrasebox .wchip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13.5px}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 34px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow"><a href="../">← Topical Vocabulary</a></p>
+    <h1>Тема 7. Holidays & Travel</h1>
+    <p class="sub">Путешествия и каникулы · 20 словосочетаний</p>
+  </header>
+
+  <div class="progress-bar">
+    <span class="progress-label">Выучено: <b id="progCount">0</b>/20</span>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+
+  <nav class="secnav">
+    <a class="back" href="../">← Темы</a>
+    <a href="#map">Карта</a>
+    <a href="#read">Текст</a>
+    <a href="#cards">Слова</a>
+    <a href="#ex1">Упр. 1</a>
+    <a href="#ex2">Упр. 2</a>
+    <a href="#ex3">Упр. 3</a>
+    <a href="#ex4">Упр. 4</a>
+    <a href="#ex5">Упр. 5</a>
+    <a href="#story">История</a>
+    <a href="#speaking">Монолог</a>
+  </nav>
+
+  <main>
+
+    <section id="map">
+      <h2>Mind map</h2>
+      <p class="hint">Общая картинка темы — слова и идеи для монолога/письма.</p>
+      <div class="mindmap">
+        <div class="placeholder">Сюда вставляется карта по теме Holidays & Travel (ChatGPT, как в [[ОГЭ грамматика]])</div>
+      </div>
+    </section>
+
+    <section id="read">
+      <h2>Reading · Why Travel Is Important</h2>
+      <p class="hint">Прочитай текст и отметь для себя 5 причин, почему путешествия важны.</p>
+      <div class="readtext">
+        <p>Travelling is one of the most exciting experiences a teenager can have. Whether it is a short trip to a nearby town or a long journey to another country, travelling gives young people a chance to see the world beyond their daily routine.</p>
+        <p>Most people go on holiday because they want to explore new places, go sightseeing and try local food. Visiting a museum, taking a tour of a historic city or simply walking around unfamiliar streets can teach travellers more than any textbook. Some families even rent a car so that they can see more during their trip.</p>
+        <p>Of course, travelling is not always easy. Sometimes people get lost, miss a flight or struggle with packing a suitcase at the last moment. Budget travellers often stay in a hostel instead of an expensive hotel, which can turn a simple budget trip into a memorable experience.</p>
+        <p>In the end, every journey — whether at home or abroad — helps us broaden our horizons and experience a different culture. A breathtaking view or an unusual local dish can stay in our memory for years, which is exactly why travel matters so much.</p>
+      </div>
+    </section>
+
+    <section id="cards">
+      <h2>Collocations</h2>
+      <p class="hint">Нажми на карточку, чтобы увидеть перевод. Отметь ✓, когда выучишь.</p>
+      <div class="card-groups" id="cardGroups"></div>
+    </section>
+
+    <section id="ex1">
+      <h2>Упражнение 1 · Complete the sentences</h2>
+      <p class="hint">Выбери подходящее словосочетание из рамки.</p>
+      <div class="exbox">from the box: <div class="words" id="ex1words"></div></div>
+      <div id="ex1q"></div>
+      <button class="checkbtn" onclick="checkEx(1)">Проверить</button>
+      <span class="result" id="ex1res"></span>
+    </section>
+
+    <section id="ex2">
+      <h2>Упражнение 2 · Match the meanings</h2>
+      <p class="hint">Выбери русский перевод для каждого словосочетания.</p>
+      <div id="ex2q"></div>
+      <button class="checkbtn" onclick="checkEx(2)">Проверить</button>
+      <span class="result" id="ex2res"></span>
+    </section>
+
+    <section id="ex3">
+      <h2>Упражнение 3 · Choose the correct collocation</h2>
+      <p class="hint">Выбери правильный вариант.</p>
+      <div id="ex3q"></div>
+      <button class="checkbtn" onclick="checkEx(3)">Проверить</button>
+      <span class="result" id="ex3res"></span>
+    </section>
+
+    <section id="ex4">
+      <h2>Упражнение 4 · Mini-dialogues</h2>
+      <p class="hint">Дополни диалог словосочетанием из рамки.</p>
+      <div class="exbox">from the box: <div class="words" id="ex4words"></div></div>
+      <div id="ex4q"></div>
+      <button class="checkbtn" onclick="checkEx(4)">Проверить</button>
+      <span class="result" id="ex4res"></span>
+    </section>
+
+    <section id="ex5">
+      <h2>Упражнение 5 · Translate into English</h2>
+      <p class="hint">Выбери правильный английский вариант для русского словосочетания.</p>
+      <div id="ex5q"></div>
+      <button class="checkbtn" onclick="checkEx(5)">Проверить</button>
+      <span class="result" id="ex5res"></span>
+    </section>
+
+    <section id="story">
+      <h2>Упражнение 6 · A Story About a Trip</h2>
+      <p class="hint">Вставь словосочетания из рамки в пропуски связного текста.</p>
+      <div class="exbox">from the box: <div class="words" id="storywords"></div></div>
+      <p class="story" id="storytext"></p>
+      <button class="checkbtn" onclick="checkEx(6)">Проверить</button>
+      <span class="result" id="ex6res"></span>
+    </section>
+
+    <section id="speaking" class="speaking">
+      <h2>Speaking · Monologue task</h2>
+      <p class="hint">Расскажи о путешествиях, 1.5–2 минуты. Не забудь сказать:</p>
+      <ul>
+        <li>why travelling is important for teenagers;</li>
+        <li>what kind of holiday you prefer;</li>
+        <li>what difficulties travellers sometimes face;</li>
+        <li>what your attitude to travelling is.</li>
+      </ul>
+      <div class="phrasebox">Useful phrases:
+        <div class="words">
+          <span class="wchip">In my opinion...</span>
+          <span class="wchip">I believe that...</span>
+          <span class="wchip">As for me...</span>
+          <span class="wchip">Travelling helps me...</span>
+          <span class="wchip">I think the best holiday is...</span>
+          <span class="wchip">If I could go anywhere, I would...</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>ОГЭ · Topical Vocabulary · Holidays & Travel</footer>
+
+<script>
+const TOPIC_ID = "07-holidays-travel";
+
+/* ---------- data ---------- */
+const GROUPS = [
+  { title: "Holidays & Travel — часть 1", items: [
+    {id:1, en:"go on holiday", ru:"ехать в отпуск / на каникулы", ex:"Every summer our family goes on holiday to the seaside."},
+    {id:2, en:"pack a suitcase", ru:"собирать чемодан", ex:"She packed a suitcase the night before the trip."},
+    {id:3, en:"book a hotel", ru:"бронировать отель", ex:"We booked a hotel near the city centre."},
+    {id:4, en:"explore new places", ru:"исследовать новые места", ex:"Travelling lets you explore new places."},
+    {id:5, en:"go sightseeing", ru:"осматривать достопримечательности", ex:"We went sightseeing around the old town."},
+    {id:6, en:"visit a museum", ru:"посещать музей", ex:"They visited a museum full of ancient artefacts."},
+    {id:7, en:"try local food", ru:"пробовать местную еду", ex:"You should try local food wherever you travel."},
+    {id:8, en:"take a tour", ru:"отправиться на экскурсию", ex:"We took a tour of the old castle."},
+    {id:9, en:"miss a flight", ru:"опоздать на рейс", ex:"He almost missed his flight because of traffic."},
+    {id:10, en:"a long journey", ru:"долгое путешествие", ex:"It was a long journey, but worth it."}
+  ]},
+  { title: "Holidays & Travel — часть 2", items: [
+    {id:11, en:"a breathtaking view", ru:"захватывающий вид", ex:"From the top we admired a breathtaking view."},
+    {id:12, en:"broaden your horizons", ru:"расширять кругозор", ex:"Travelling helps you broaden your horizons."},
+    {id:13, en:"go abroad", ru:"ехать за границу", ex:"This year we are going abroad for the first time."},
+    {id:14, en:"a budget trip", ru:"бюджетная поездка", ex:"They planned a budget trip across Europe."},
+    {id:15, en:"rent a car", ru:"арендовать машину", ex:"We rented a car to explore the coast."},
+    {id:16, en:"get lost", ru:"заблудиться", ex:"We got lost in the narrow streets."},
+    {id:17, en:"take photos", ru:"фотографировать", ex:"She loves to take photos of landmarks."},
+    {id:18, en:"a memorable experience", ru:"незабываемый опыт", ex:"The trip to the mountains was a memorable experience."},
+    {id:19, en:"experience a different culture", ru:"познакомиться с другой культурой", ex:"Travelling lets you experience a different culture."},
+    {id:20, en:"stay in a hostel", ru:"остановиться в хостеле", ex:"Many backpackers stay in a hostel to save money."}
+  ]}
+];
+const ALL = GROUPS.flatMap(g=>g.items);
+const byId = id => ALL.find(x=>x.id===id);
+
+/* ---------- progress tracker ---------- */
+const LS_KEY = "vocab_"+TOPIC_ID+"_learned";
+function getLearned(){ try{return JSON.parse(localStorage.getItem(LS_KEY)||"[]")}catch(e){return []} }
+function setLearned(arr){ localStorage.setItem(LS_KEY, JSON.stringify(arr)); renderProgress(); }
+function toggleLearned(id){
+  let arr = getLearned();
+  arr = arr.includes(id) ? arr.filter(x=>x!==id) : arr.concat(id);
+  setLearned(arr);
+  renderCards();
+}
+function renderProgress(){
+  const n = getLearned().length;
+  document.getElementById("progCount").textContent = n;
+  document.getElementById("progFill").style.width = Math.round(n/ALL.length*100)+"%";
+}
+
+/* ---------- cards ---------- */
+function renderCards(){
+  const learned = getLearned();
+  const root = document.getElementById("cardGroups");
+  root.innerHTML = "";
+  GROUPS.forEach(g=>{
+    const wrap = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "group-title"; title.textContent = g.title;
+    wrap.appendChild(title);
+    const grid = document.createElement("div"); grid.className = "card-grid";
+    g.items.forEach(it=>{
+      const c = document.createElement("div");
+      c.className = "flashcard";
+      c.innerHTML = `
+        <div class="inner">
+          <div class="face front">
+            <div class="card-check ${learned.includes(it.id)?'on':''}" data-id="${it.id}">✓</div>
+            <div class="en">${it.en}</div>
+            <div class="speak" data-speak="${it.en}">🔊</div>
+          </div>
+          <div class="face back">
+            <div class="ru">${it.ru}</div>
+            <div class="ex">${it.ex}</div>
+          </div>
+        </div>`;
+      c.addEventListener("click",(e)=>{
+        if(e.target.closest(".card-check")){ e.stopPropagation(); toggleLearned(it.id); return; }
+        if(e.target.closest(".speak")){ e.stopPropagation(); speak(it.en); return; }
+        c.classList.toggle("flipped");
+      });
+      grid.appendChild(c);
+    });
+    wrap.appendChild(grid);
+    root.appendChild(wrap);
+  });
+}
+function speak(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB";
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- exercise helpers ---------- */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function randomOther(excludeId){
+  const pool = ALL.filter(x=>x.id!==excludeId);
+  return pool[Math.floor(Math.random()*pool.length)].id;
+}
+
+/* Ex1: gap-fill from box (select) */
+const EX1 = [
+  {ids:[1], before:"Every summer our family likes to ", after:" by the sea."},
+  {ids:[2], before:"The night before the trip, she had to ", after:"."},
+  {ids:[3], before:"We decided to ", after:" near the city centre in advance."},
+  {ids:[5], before:"In the old town we spent the whole day to ", after:"."},
+  {ids:[6], before:"On Sunday the class plans to ", after:" full of ancient artefacts."},
+  {ids:[7], before:"Wherever you travel, you should always ", after:"."},
+  {ids:[8], before:"We ", after:" of the castle with a local guide."},
+  {ids:[9], before:"Because of heavy traffic, he almost ", after:"."},
+  {ids:[16], before:"It was dark and we ", after:" in the narrow streets."},
+  {ids:[15], before:"To explore the coast freely, they decided to ", after:"."}
+];
+function buildEx1(){
+  const box = document.getElementById("ex1words");
+  box.innerHTML = EX1.map(q=>byId(q.ids[0]).en).map(w=>`<span class="wchip">${w}</span>`).join("");
+  const root = document.getElementById("ex1q");
+  root.innerHTML = EX1.map((q,i)=>{
+    const opts = shuffle([byId(q.ids[0]).en, byId(randomOther(q.ids[0])).en, byId(randomOther(q.ids[0])).en]);
+    return `<div class="q"><span class="qn">${i+1}.</span>${q.before}
+      <select class="blank" data-q="${i}">
+        <option value="">— выбери —</option>
+        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
+      </select>${q.after}</div>`;
+  }).join("");
+}
+
+/* Ex2: matching meanings (select RU for each EN) — all 20 items */
+const EX2_IDS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+function buildEx2(){
+  const root = document.getElementById("ex2q");
+  root.innerHTML = EX2_IDS.map((id,i)=>{
+    const correct = byId(id).ru;
+    const opts = shuffle([correct, byId(randomOther(id)).ru, byId(randomOther(id)).ru]);
+    return `<div class="q"><span class="qn">${i+1}.</span><b>${byId(id).en}</b> —
+      <select class="blank" data-q="${i}" data-correct="${correct}">
+        <option value="">— перевод —</option>
+        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
+      </select></div>`;
+  }).join("");
+}
+
+/* Ex3: choose correct collocation */
+const EX3 = [
+  {sentence:"Every summer we ___ by the sea.", a:1, b:9},
+  {sentence:"She had to ___ the night before the trip.", a:2, b:16},
+  {sentence:"We ___ near the city centre.", a:3, b:8},
+  {sentence:"Travelling lets you ___.", a:4, b:15},
+  {sentence:"We spent the day walking around to ___.", a:5, b:9},
+  {sentence:"They ___ full of ancient artefacts.", a:6, b:16},
+  {sentence:"Wherever you travel, you should ___.", a:7, b:3},
+  {sentence:"We ___ of the old castle.", a:8, b:2},
+  {sentence:"He almost ___ because of traffic.", a:9, b:16},
+  {sentence:"It was a ___, but worth it.", a:10, b:14},
+  {sentence:"From the top we admired a ___.", a:11, b:18},
+  {sentence:"Many backpackers ___ to save money.", a:20, b:15}
+];
+function buildEx3(){
+  const root = document.getElementById("ex3q");
+  root.innerHTML = EX3.map((q,i)=>{
+    const options = shuffle([{id:q.a},{id:q.b}]);
+    return `<div class="q" data-correct="${q.a}">
+      <span class="qn">${i+1}.</span>${q.sentence}
+      <div class="optrow">
+        ${options.map(o=>`<button type="button" class="optbtn" data-i="${i}" data-id="${o.id}">${byId(o.id).en}</button>`).join("")}
+      </div></div>`;
+  }).join("");
+  root.querySelectorAll(".optbtn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const row = btn.closest(".q");
+      row.querySelectorAll(".optbtn").forEach(b=>b.classList.remove("sel"));
+      btn.classList.add("sel");
+    });
+  });
+}
+
+/* Ex4: mini-dialogues from box */
+const EX4 = [
+  {q:"A: Where are you going this summer? B: We are going to ___ at the seaside.", id:1},
+  {q:"A: Are you ready for the trip? B: Almost — I just need to ___.", id:2},
+  {q:"A: Where will you stay? B: We already ___ near the centre.", id:3},
+  {q:"A: What will you do on your first day? B: We will ___ around the old town.", id:5},
+  {q:"A: Did you enjoy the exhibition? B: Yes, we ___ full of amazing artefacts.", id:6},
+  {q:"A: What do you always do when you travel? B: I always ___.", id:7},
+  {q:"A: How did you learn about the castle's history? B: We ___ with a guide.", id:8},
+  {q:"A: Why were you so stressed at the airport? B: I almost ___!", id:9},
+  {q:"A: What happened in the old town? B: We ___ for almost an hour.", id:16},
+  {q:"A: How did you get around the island? B: We decided to ___.", id:15}
+];
+function buildEx4(){
+  document.getElementById("ex4words").innerHTML = EX4.map(q=>`<span class="wchip">${byId(q.id).en}</span>`).join("");
+  document.getElementById("ex4q").innerHTML = EX4.map((q,i)=>{
+    const opts = shuffle([byId(q.id).en, byId(randomOther(q.id)).en, byId(randomOther(q.id)).en]);
+    return `<div class="q"><span class="qn">${i+1}.</span>${q.q.replace("___", "")}
+      <select class="blank" data-q="${i}">
+        <option value="">— выбери —</option>
+        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
+      </select></div>`;
+  }).join("");
+}
+
+/* Ex5: translate RU → EN */
+function buildEx5(){
+  const root = document.getElementById("ex5q");
+  root.innerHTML = ALL.map((it,i)=>{
+    const opts = shuffle([it.en, byId(randomOther(it.id)).en, byId(randomOther(it.id)).en]);
+    return `<div class="q"><span class="qn">${i+1}.</span><b>${it.ru}</b> —
+      <select class="blank" data-q="${i}" data-correct="${it.en}">
+        <option value="">— EN —</option>
+        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
+      </select></div>`;
+  }).join("");
+}
+
+/* Ex6: story with blanks — Vika and Dima */
+const STORY_IDS = [1,2,3,4,5,6,7,8,9,10, 11,12,13,14,15,16,17,18,19,20];
+const STORY_PARTS = [
+  "Vika and Dima decided to ",
+  " with their parents, excited to try independent travel for the first time. A week before the trip, Vika had to ",
+  " carefully, choosing only the most important things. Their parents managed to ",
+  " right on the seafront, so the family could easily ",
+  " every morning. On the first day they chose to ",
+  " around the old harbour, and later they wanted to ",
+  " that told the story of local sailors. Dima, who loved food more than anything, insisted that they ",
+  " at every café they passed. In the afternoon, a friendly guide offered to ",
+  " of the lighthouse, and the whole family happily agreed. The only stressful moment was at the airport, where they almost ",
+  ". Still, everyone agreed that it had been ",
+  ", full of new sights and sounds. From the top of a hill near their hotel, they once admired ",
+  ", which Vika said helped her ",
+  " more than any lesson at school. Inspired by this, the family decided to ",
+  " for the very first time. To save money, they planned ",
+  " and even agreed to ",
+  " themselves instead of using taxis everywhere. On one evening walk, they ",
+  " in a maze of narrow streets, but it only became part of the adventure. Dima stopped every few minutes to ",
+  " of the colourful houses. By the end of the week, they both agreed it had been ",
+  ", because it let them ",
+  " and see how differently people lived abroad. Next time, they even want to ",
+  " to meet other young travellers from around the world."
+];
+function buildStory(){
+  document.getElementById("storywords").innerHTML = shuffle(STORY_IDS).map(id=>`<span class="wchip">${byId(id).en}</span>`).join("");
+  let html = "";
+  for(let i=0;i<STORY_PARTS.length;i++){
+    html += STORY_PARTS[i];
+    if(i < STORY_IDS.length){
+      html += `<select class="blank gap" data-q="${i}">
+        <option value="">…</option>
+        ${shuffle(STORY_IDS.map(id=>byId(id).en)).map(o=>`<option value="${o}">${o}</option>`).join("")}
+      </select>`;
+    }
+  }
+  document.getElementById("storytext").innerHTML = html;
+}
+
+/* ---------- checking ---------- */
+function checkEx(n){
+  if(n===1){
+    let ok=0; document.querySelectorAll("#ex1q select").forEach((s,i)=>{ if(s.value===byId(EX1[i].ids[0]).en) ok++; });
+    showResult("ex1res", ok, EX1.length);
+  }
+  if(n===2){
+    let ok=0; document.querySelectorAll("#ex2q select").forEach(s=>{ if(s.value===s.dataset.correct) ok++; });
+    showResult("ex2res", ok, EX2_IDS.length);
+  }
+  if(n===3){
+    let ok=0;
+    document.querySelectorAll("#ex3q .q").forEach(row=>{
+      const sel = row.querySelector(".optbtn.sel");
+      const correct = row.dataset.correct;
+      row.querySelectorAll(".optbtn").forEach(b=>b.classList.remove("right","wrong"));
+      if(sel){
+        if(sel.dataset.id===correct){ sel.classList.add("right"); ok++; }
+        else { sel.classList.add("wrong"); row.querySelector(`[data-id="${correct}"]`).classList.add("right"); }
+      }
+    });
+    showResult("ex3res", ok, EX3.length);
+  }
+  if(n===4){
+    let ok=0; document.querySelectorAll("#ex4q select").forEach((s,i)=>{ if(s.value===byId(EX4[i].id).en) ok++; });
+    showResult("ex4res", ok, EX4.length);
+  }
+  if(n===5){
+    let ok=0; document.querySelectorAll("#ex5q select").forEach(s=>{ if(s.value===s.dataset.correct) ok++; });
+    showResult("ex5res", ok, ALL.length);
+  }
+  if(n===6){
+    let ok=0; document.querySelectorAll("#storytext select").forEach((s,i)=>{ if(s.value===byId(STORY_IDS[i]).en) ok++; });
+    showResult("ex6res", ok, STORY_IDS.length);
+  }
+}
+function showResult(elId, ok, total){
+  const el = document.getElementById(elId);
+  el.textContent = ok+" / "+total;
+  el.className = "result " + (ok===total ? "ok" : "bad");
+}
+
+/* ---------- init ---------- */
+renderProgress();
+renderCards();
+buildEx1(); buildEx2(); buildEx3(); buildEx4(); buildEx5(); buildStory();
+</script>
+</body>
+</html>
