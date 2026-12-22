@@ -48,6 +48,11 @@ section .hint{margin:0 0 14px;color:var(--muted);font-size:14.5px}
 .mindmap img{display:block;width:100%;height:auto}
 .mindmap .placeholder{padding:28px 16px;text-align:center;color:var(--muted);font-size:14.5px}
 
+/* reading */
+.readtext{font-size:15.5px;line-height:1.75}
+.readtext p{margin:0 0 12px}
+.qlist{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
+
 /* cards */
 .card-groups{display:flex;flex-direction:column;gap:22px}
 .group-title{font-weight:900;font-size:15px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
@@ -88,8 +93,15 @@ select.blank:focus, input.blank:focus{outline:none;border-color:var(--accent)}
 .result.bad{color:var(--warn)}
 
 /* story / insert-from-box */
-.story{font-size:16px;line-height:1.75}
+.story{font-size:16px;line-height:1.8}
 .story .gap{display:inline-block;min-width:130px;border-bottom:2px solid var(--accent);text-align:center;font-weight:800;color:var(--accent);background:transparent;border-top:none;border-left:none;border-right:none;padding:0 4px}
+
+/* speaking */
+.speaking ul{margin:0 0 14px;padding-left:20px}
+.speaking li{margin:4px 0}
+.phrasebox{background:var(--accent-soft);border-radius:14px;padding:12px 16px}
+.phrasebox .words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.phrasebox .wchip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13.5px}
 
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 34px}
 footer a{color:inherit}
@@ -101,23 +113,26 @@ footer a{color:inherit}
   <header>
     <p class="eyebrow"><a href="../">← Topical Vocabulary</a></p>
     <h1>Тема 1. Friendship</h1>
-    <p class="sub">Дружба, доверие и отношения · 14 словосочетаний</p>
+    <p class="sub">Дружба, доверие и отношения · 20 словосочетаний</p>
   </header>
 
   <div class="progress-bar">
-    <span class="progress-label">Выучено: <b id="progCount">0</b>/14</span>
+    <span class="progress-label">Выучено: <b id="progCount">0</b>/20</span>
     <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
   </div>
 
   <nav class="secnav">
     <a class="back" href="../">← Темы</a>
     <a href="#map">Карта</a>
+    <a href="#read">Текст</a>
     <a href="#cards">Слова</a>
     <a href="#ex1">Упр. 1</a>
     <a href="#ex2">Упр. 2</a>
     <a href="#ex3">Упр. 3</a>
     <a href="#ex4">Упр. 4</a>
-    <a href="#story">Текст</a>
+    <a href="#ex5">Упр. 5</a>
+    <a href="#story">История</a>
+    <a href="#speaking">Монолог</a>
   </nav>
 
   <main>
@@ -127,6 +142,17 @@ footer a{color:inherit}
       <p class="hint">Общая картинка темы — слова и идеи для монолога/письма.</p>
       <div class="mindmap">
         <div class="placeholder">Сюда вставляется карта по теме Friendship (ChatGPT, как в [[ОГЭ грамматика]])</div>
+      </div>
+    </section>
+
+    <section id="read">
+      <h2>Reading · What Makes a True Friend?</h2>
+      <p class="hint">Прочитай текст и отметь для себя 5 качеств настоящего друга.</p>
+      <div class="readtext">
+        <p>Friendship plays an important role in the life of every teenager. At school and outside school, friends help us feel happier, more confident and less lonely. A true friend is not only someone you have fun with. A real friend is a person who understands you, supports you and stays with you in difficult situations.</p>
+        <p>Good friends usually trust each other and share their thoughts and feelings. They often have a lot in common, but they do not have to be exactly the same. Sometimes friends have different hobbies or opinions, and that is perfectly normal. What really matters is respect, honesty and the ability to listen.</p>
+        <p>Of course, friendship is not always easy. Even close friends can argue or disappoint each other. However, strong friendships can survive problems if both people are ready to talk, say sorry and make up after an argument. Learning to solve conflicts is an important part of growing up.</p>
+        <p>Today many teenagers also make friends online. Online friendship can be real, but it is important to be careful and stay safe. In the end, true friendship is based on trust, care and support. A good friend makes your life brighter and helps you become a better person.</p>
       </div>
     </section>
 
@@ -170,13 +196,43 @@ footer a{color:inherit}
       <span class="result" id="ex4res"></span>
     </section>
 
+    <section id="ex5">
+      <h2>Упражнение 5 · Translate into English</h2>
+      <p class="hint">Выбери правильный английский вариант для русского словосочетания.</p>
+      <div id="ex5q"></div>
+      <button class="checkbtn" onclick="checkEx(5)">Проверить</button>
+      <span class="result" id="ex5res"></span>
+    </section>
+
     <section id="story">
-      <h2>Упражнение 5 · Insert into the text</h2>
+      <h2>Упражнение 6 · A Story About School Friends</h2>
       <p class="hint">Вставь словосочетания из рамки в пропуски связного текста.</p>
       <div class="exbox">from the box: <div class="words" id="storywords"></div></div>
       <p class="story" id="storytext"></p>
-      <button class="checkbtn" onclick="checkEx(5)">Проверить</button>
-      <span class="result" id="ex5res"></span>
+      <button class="checkbtn" onclick="checkEx(6)">Проверить</button>
+      <span class="result" id="ex6res"></span>
+    </section>
+
+    <section id="speaking" class="speaking">
+      <h2>Speaking · Monologue task</h2>
+      <p class="hint">Расскажи о дружбе, 1.5–2 минуты. Не забудь сказать:</p>
+      <ul>
+        <li>why friendship is important for teenagers;</li>
+        <li>what qualities a true friend should have;</li>
+        <li>whether online friendship can be real;</li>
+        <li>what your attitude to friendship is.</li>
+      </ul>
+      <div class="phrasebox">Useful phrases:
+        <div class="words">
+          <span class="wchip">In my opinion...</span>
+          <span class="wchip">I believe that...</span>
+          <span class="wchip">As for me...</span>
+          <span class="wchip">A true friend is someone who...</span>
+          <span class="wchip">Friendship is important because...</span>
+          <span class="wchip">A good friend should be...</span>
+          <span class="wchip">I think online friendship can/can't be real because...</span>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -189,7 +245,7 @@ const TOPIC_ID = "01-friendship";
 
 /* ---------- data ---------- */
 const GROUPS = [
-  { title: "Friendship", items: [
+  { title: "Friendship — часть 1", items: [
     {id:1, en:"make friends", ru:"заводить друзей", ex:"It is easy to make friends when you join a club."},
     {id:2, en:"close friend", ru:"близкий друг", ex:"My close friend always listens to me."},
     {id:3, en:"true friend", ru:"настоящий друг", ex:"A true friend helps you in difficult times."},
@@ -199,11 +255,19 @@ const GROUPS = [
     {id:7, en:"make up after an argument", ru:"помириться после ссоры", ex:"It is important to make up after an argument."},
     {id:8, en:"trust someone", ru:"доверять кому-то", ex:"You should trust your best friend."},
     {id:9, en:"share secrets", ru:"делиться секретами", ex:"Close friends often share secrets."},
-    {id:10, en:"have a lot in common", ru:"иметь много общего", ex:"We have a lot in common, so we get on well."},
+    {id:10, en:"have a lot in common", ru:"иметь много общего", ex:"We have a lot in common, so we get on well."}
+  ]},
+  { title: "Friendship — часть 2", items: [
     {id:11, en:"get on well with someone", ru:"хорошо ладить с кем-то", ex:"I get on well with most classmates."},
     {id:12, en:"be there for someone", ru:"быть рядом в трудную минуту", ex:"A good friend is always there for you."},
-    {id:13, en:"respect each other", ru:"уважать друг друга", ex:"Real friends respect each other."},
-    {id:14, en:"stand by someone", ru:"поддерживать, не бросать", ex:"True friends stand by each other."}
+    {id:13, en:"rely on someone", ru:"полагаться на кого-то", ex:"You can rely on a loyal friend."},
+    {id:14, en:"betray a friend", ru:"предать друга", ex:"It is terrible to betray a friend."},
+    {id:15, en:"solve a conflict", ru:"решать конфликт", ex:"Talking helps solve a conflict."},
+    {id:16, en:"respect each other", ru:"уважать друг друга", ex:"Real friends respect each other."},
+    {id:17, en:"spend time together", ru:"проводить время вместе", ex:"We spend time together after school."},
+    {id:18, en:"build a strong friendship", ru:"строить крепкую дружбу", ex:"Shared interests help build a strong friendship."},
+    {id:19, en:"feel lonely", ru:"чувствовать себя одиноким", ex:"Nobody wants to feel lonely at school."},
+    {id:20, en:"stand by someone", ru:"поддерживать, не бросать", ex:"True friends stand by each other."}
   ]}
 ];
 const ALL = GROUPS.flatMap(g=>g.items);
@@ -279,14 +343,18 @@ function randomOther(excludeId){
   return pool[Math.floor(Math.random()*pool.length)].id;
 }
 
-/* Ex1: gap-fill from box (select) */
+/* Ex1: gap-fill from box (select) — all 10 original sentences */
 const EX1 = [
   {ids:[4], before:"Good classmates often ", after:" and help one another."},
   {ids:[5], before:"We still ", after:" although we study at different schools."},
   {ids:[1], before:"It is easier to ", after:" when you are friendly and open."},
-  {ids:[14], before:"My best friend will always ", after:" me, whatever happens."},
+  {ids:[20], before:"My best friend will always ", after:" me in a difficult situation."},
   {ids:[10], before:"We both love music and sport, so we ", after:"."},
-  {ids:[11], before:"He ", after:" his new classmates and feels comfortable at school."}
+  {ids:[15], before:"It is important to ", after:" instead of shouting."},
+  {ids:[13], before:"I know I can ", after:" if I have a problem."},
+  {ids:[7], before:"They had a disagreement, but they decided to ", after:"."},
+  {ids:[11], before:"He ", after:" his new classmates and feels comfortable at school."},
+  {ids:[19], before:"Teenagers may ", after:" if they have no friends."}
 ];
 function buildEx1(){
   const box = document.getElementById("ex1words");
@@ -302,8 +370,8 @@ function buildEx1(){
   }).join("");
 }
 
-/* Ex2: matching meanings (select RU for each EN) */
-const EX2_IDS = [1,2,6,8,9,10,12,14];
+/* Ex2: matching meanings (select RU for each EN) — all 20 items */
+const EX2_IDS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 function buildEx2(){
   const root = document.getElementById("ex2q");
   root.innerHTML = EX2_IDS.map((id,i)=>{
@@ -317,15 +385,20 @@ function buildEx2(){
   }).join("");
 }
 
-/* Ex3: choose correct collocation (two options, first id is always correct) */
+/* Ex3: choose correct collocation (two options, first id is always correct) — all 12 original pairs */
 const EX3 = [
-  {sentence:"When I moved to a new school, it was hard to ___.", a:1, b:6},
-  {sentence:"Lisa is my ___, and I tell her everything.", a:2, b:9},
-  {sentence:"Real friends always ___ in difficult situations.", a:4, b:13},
+  {sentence:"When I moved to a new school, it was hard to ___.", a:1, b:14},
+  {sentence:"Lisa is my ___, and I tell her everything.", a:2, b:19},
+  {sentence:"Real friends always ___ in difficult situations.", a:4, b:19},
   {sentence:"Although we live in different cities, we still ___.", a:5, b:6},
-  {sentence:"We both love football and music, so we ___.", a:10, b:11},
-  {sentence:"After the quarrel, they decided to ___.", a:7, b:6},
-  {sentence:"True friends ___ even when they disagree.", a:13, b:4}
+  {sentence:"Nick and I both love football and music, so we ___.", a:10, b:15},
+  {sentence:"After the quarrel, they decided to ___.", a:7, b:20},
+  {sentence:"You can always ___ if that person is loyal.", a:13, b:6},
+  {sentence:"It is terrible to ___ because of gossip.", a:14, b:18},
+  {sentence:"Good communication helps people ___.", a:15, b:19},
+  {sentence:"We often ___ in the park after school.", a:17, b:20},
+  {sentence:"True friends ___ even when they disagree.", a:16, b:1},
+  {sentence:"Nobody wants to ___ at school.", a:19, b:5}
 ];
 function buildEx3(){
   const root = document.getElementById("ex3q");
@@ -346,14 +419,18 @@ function buildEx3(){
   });
 }
 
-/* Ex4: mini-dialogues from box */
+/* Ex4: mini-dialogues from box — all 10 original dialogues */
 const EX4 = [
-  {q:"A: Is it easy to ___ at a new school? B: Not always, but clubs and hobbies help.", id:1},
-  {q:"A: Who is Emma to you? B: She is my ___. We've known each other for years.", id:2},
+  {q:"A: Is it easy to ___ at a new school? B: Not always, but clubs and hobbies can help.", id:1},
+  {q:"A: Who is Emma to you? B: She is my ___. We have known each other for years.", id:2},
   {q:"A: What do good classmates do? B: They ___ and help one another.", id:4},
   {q:"A: Do you still talk to your summer camp friends? B: Yes, we ___ online.", id:5},
   {q:"A: Can best friends tell each other everything? B: Yes, they often ___.", id:9},
-  {q:"A: Why is friendship important? B: Because good friends are always ___ when you have problems.", id:12}
+  {q:"A: What is a ___? B: It is a person who is always honest, kind and loyal.", id:3},
+  {q:"A: Why is friendship important? B: Because good friends are always ___ when you have problems.", id:12},
+  {q:"A: Why do Tom and Ben enjoy spending time together? B: Because they ___ and have similar interests.", id:11},
+  {q:"A: What helps teenagers create long-lasting friendships? B: Trust and respect help them ___.", id:18},
+  {q:"A: What should real friends do in difficult times? B: They should ___ and never give up on each other.", id:20}
 ];
 function buildEx4(){
   document.getElementById("ex4words").innerHTML = EX4.map(q=>`<span class="wchip">${byId(q.id).en}</span>`).join("");
@@ -367,20 +444,43 @@ function buildEx4(){
   }).join("");
 }
 
-/* Ex5: story with blanks (insert from box) */
-const STORY_IDS = [1,10,4,5,6,7,13,14,12,3];
+/* Ex5: translate RU → EN (select correct English collocation) — all 20 items */
+function buildEx5(){
+  const root = document.getElementById("ex5q");
+  root.innerHTML = ALL.map((it,i)=>{
+    const opts = shuffle([it.en, byId(randomOther(it.id)).en, byId(randomOther(it.id)).en]);
+    return `<div class="q"><span class="qn">${i+1}.</span><b>${it.ru}</b> —
+      <select class="blank" data-q="${i}" data-correct="${it.en}">
+        <option value="">— EN —</option>
+        ${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}
+      </select></div>`;
+  }).join("");
+}
+
+/* Ex6: story with blanks (insert from box) — full two-part story, all 20 collocations */
+const STORY_IDS = [1,19,2,10,17,11,4,9,5,8,13, 6,15,7,18,16,20,12,3,14];
 const STORY_PARTS = [
-  "When Max came to a new school, it was not easy to ",
-  ". In English class he met Dan and Lisa, who were close friends already. The three teenagers soon discovered that they ",
-  ". They started spending time together every day, because real friends ",
-  ". They tried to ",
-  " even during the holidays, and Max understood that he could trust them completely. One day the friends had a disagreement about a school project, and for a moment it seemed they might ",
-  " over a small mistake. But they talked calmly and managed to ",
-  ". They learned that true friends ",
+  "When Max came to a new school in September, it was not easy to ",
+  ", and during the first week he often ",
+  ". Everything changed when he met Dan and Lisa, who were already ",
+  "s. The three teenagers soon discovered that they ",
+  ", and they began ",
+  " every day. Little by little, Max started to ",
+  " both of them, and he learned that real friends ",
+  ". They ",
+  ", ",
+  " even at weekends, and Max understood that he could ",
+  " his new friends and ",
+  " them. One day, however, the friends had a problem with their school project. For a moment it seemed that they might ",
+  " over a silly mistake, but then they talked calmly and decided to ",
+  " instead of arguing. Ten minutes later they managed to ",
+  " and finished the project together. That day taught them that it is easier to ",
+  " when people ",
   " and ",
-  " in difficult moments. When Lisa was ill, Max and Dan were always ",
-  " for her, and by the end of the year Max had truly become their ",
-  "."
+  " in difficult moments. When Lisa became ill, Max and Dan were always ",
+  " who needed help. By the end of the year, Max knew that a ",
+  " is someone who never ",
+  "s you."
 ];
 function buildStory(){
   document.getElementById("storywords").innerHTML = shuffle(STORY_IDS).map(id=>`<span class="wchip">${byId(id).en}</span>`).join("");
@@ -425,8 +525,12 @@ function checkEx(n){
     showResult("ex4res", ok, EX4.length);
   }
   if(n===5){
+    let ok=0; document.querySelectorAll("#ex5q select").forEach(s=>{ if(s.value===s.dataset.correct) ok++; });
+    showResult("ex5res", ok, ALL.length);
+  }
+  if(n===6){
     let ok=0; document.querySelectorAll("#storytext select").forEach((s,i)=>{ if(s.value===byId(STORY_IDS[i]).en) ok++; });
-    showResult("ex5res", ok, STORY_IDS.length);
+    showResult("ex6res", ok, STORY_IDS.length);
   }
 }
 function showResult(elId, ok, total){
@@ -438,7 +542,7 @@ function showResult(elId, ok, total){
 /* ---------- init ---------- */
 renderProgress();
 renderCards();
-buildEx1(); buildEx2(); buildEx3(); buildEx4(); buildStory();
+buildEx1(); buildEx2(); buildEx3(); buildEx4(); buildEx5(); buildStory();
 </script>
 </body>
 </html>
